@@ -1,0 +1,1186 @@
+{
+ "issues": [
+  {
+   "id": "i-adj-na",
+   "level": 5,
+   "regex": "(素晴らしい|あたらしい|むずかしい|うつくしい|おもしろい|いそがしい|めずらしい|すばらしい|美味しい|柔らかい|おおきい|ちいさい|みじかい|つめたい|たのしい|やさしい|うれしい|かなしい|すくない|かわいい|おいしい|あかるい|きたない|あぶない|さびしい|ただしい|大きい|小さい|新しい|冷たい|楽しい|難しい|易しい|優しい|美しい|嬉しい|悲しい|面白い|忙しい|少ない|可愛い|不味い|明るい|危ない|寂しい|欲しい|正しい|珍しい|厳しい|詳しい|温かい|暖かい|涼しい|ふるい|たかい|やすい|ひくい|ながい|はやい|おそい|あつい|さむい|わかい|おおい|わるい|しろい|くろい|あかい|あおい|ひろい|せまい|ちかい|とおい|つよい|よわい|かるい|あまい|まずい|ねむい|こわい|ほしい|古い|高い|安い|低い|長い|短い|早い|速い|遅い|暑い|寒い|熱い|若い|多い|悪い|白い|黒い|赤い|青い|広い|狭い|近い|遠い|強い|弱い|重い|軽い|甘い|辛い|痛い|暗い|汚い|眠い|怖い|細い|太い|丸い|硬い|深い|浅い|薄い|厚い)な(?=[一-鿿々〆ァ-ヺ])",
+   "title": {
+    "en": "い-adjective + な",
+    "vi": "Tính từ đuôi い + な"
+   },
+   "note": {
+    "en": "い-adjectives go straight before a noun: 大きい家, not 大きいな家. な is for な-adjectives (静かな部屋).",
+    "vi": "Tính từ đuôi い đứng thẳng trước danh từ: 大きい家, không phải 大きいな家. な chỉ dùng cho tính từ đuôi な (静かな部屋)."
+   },
+   "fix": "\\1",
+   "good": [
+    "大きい家に住んでいます",
+    "静かな部屋です",
+    "きれいな花"
+   ],
+   "bad": [
+    "大きいな家に住んでいます",
+    "新しいな車を買った"
+   ]
+  },
+  {
+   "id": "i-adj-no",
+   "level": 5,
+   "regex": "(素晴らしい|あたらしい|むずかしい|うつくしい|おもしろい|いそがしい|めずらしい|すばらしい|美味しい|柔らかい|おおきい|ちいさい|みじかい|つめたい|たのしい|やさしい|うれしい|かなしい|すくない|かわいい|おいしい|あかるい|きたない|あぶない|さびしい|ただしい|大きい|小さい|新しい|冷たい|楽しい|難しい|易しい|優しい|美しい|嬉しい|悲しい|面白い|忙しい|少ない|可愛い|不味い|明るい|危ない|寂しい|欲しい|正しい|珍しい|厳しい|詳しい|温かい|暖かい|涼しい|ふるい|たかい|やすい|ひくい|ながい|はやい|おそい|あつい|さむい|わかい|おおい|わるい|しろい|くろい|あかい|あおい|ひろい|せまい|ちかい|とおい|つよい|よわい|かるい|あまい|まずい|ねむい|こわい|ほしい|古い|高い|安い|低い|長い|短い|早い|速い|遅い|暑い|寒い|熱い|若い|多い|悪い|白い|黒い|赤い|青い|広い|狭い|近い|遠い|強い|弱い|重い|軽い|甘い|辛い|痛い|暗い|汚い|眠い|怖い|細い|太い|丸い|硬い|深い|浅い|薄い|厚い)の(?=[一-鿿々〆ァ-ヺ])(?!方|中|時|上|下|前|後|間)",
+   "title": {
+    "en": "い-adjective + の + noun",
+    "vi": "Tính từ đuôi い + の + danh từ"
+   },
+   "note": {
+    "en": "No の between an い-adjective and its noun: 赤い車, not 赤いの車. 赤いのが好き (the red one) is fine.",
+    "vi": "Không dùng の giữa tính từ đuôi い và danh từ: 赤い車, không phải 赤いの車. 赤いのが好き (cái màu đỏ) thì đúng."
+   },
+   "fix": "\\1",
+   "good": [
+    "赤い車が好きです",
+    "赤いのが好きです",
+    "高いの方がいい"
+   ],
+   "bad": [
+    "赤いの車が好きです",
+    "おいしいの料理"
+   ]
+  },
+  {
+   "id": "i-adj-da",
+   "level": 5,
+   "regex": "(素晴らしい|あたらしい|むずかしい|うつくしい|おもしろい|いそがしい|めずらしい|すばらしい|美味しい|柔らかい|おおきい|ちいさい|みじかい|つめたい|たのしい|やさしい|うれしい|かなしい|すくない|かわいい|おいしい|あかるい|きたない|あぶない|さびしい|ただしい|大きい|小さい|新しい|冷たい|楽しい|難しい|易しい|優しい|美しい|嬉しい|悲しい|面白い|忙しい|少ない|可愛い|不味い|明るい|危ない|寂しい|欲しい|正しい|珍しい|厳しい|詳しい|温かい|暖かい|涼しい|ふるい|たかい|やすい|ひくい|ながい|はやい|おそい|あつい|さむい|わかい|おおい|わるい|しろい|くろい|あかい|あおい|ひろい|せまい|ちかい|とおい|つよい|よわい|かるい|あまい|まずい|ねむい|こわい|ほしい|古い|高い|安い|低い|長い|短い|早い|速い|遅い|暑い|寒い|熱い|若い|多い|悪い|白い|黒い|赤い|青い|広い|狭い|近い|遠い|強い|弱い|重い|軽い|甘い|辛い|痛い|暗い|汚い|眠い|怖い|細い|太い|丸い|硬い|深い|浅い|薄い|厚い)だ(?![ろっけそ])",
+   "title": {
+    "en": "い-adjective + だ",
+    "vi": "Tính từ đuôi い + だ"
+   },
+   "note": {
+    "en": "Plain い-adjectives end the sentence on their own: この本は高い, not 高いだ. Polite: 高いです.",
+    "vi": "Tính từ đuôi い tự kết thúc câu ở thể thường: この本は高い, không phải 高いだ. Lịch sự: 高いです."
+   },
+   "fix": "\\1",
+   "good": [
+    "この本は高い",
+    "高いだろう",
+    "高いですね"
+   ],
+   "bad": [
+    "この本は高いだ",
+    "今日は寒いだ。"
+   ]
+  },
+  {
+   "id": "i-adj-deshita",
+   "level": 5,
+   "regex": "(素晴らし|あたらし|むずかし|うつくし|おもしろ|いそがし|めずらし|すばらし|美味し|柔らか|おおき|ちいさ|みじか|つめた|たのし|やさし|うれし|かなし|すくな|かわい|おいし|あかる|きたな|あぶな|さびし|ただし|大き|小さ|新し|冷た|楽し|難し|易し|優し|美し|嬉し|悲し|面白|忙し|少な|可愛|不味|明る|危な|寂し|欲し|正し|珍し|厳し|詳し|温か|暖か|涼し|ふる|たか|やす|ひく|なが|はや|おそ|あつ|さむ|わか|おお|わる|しろ|くろ|あか|あお|ひろ|せま|ちか|とお|つよ|よわ|かる|あま|まず|ねむ|こわ|ほし|古|高|安|低|長|短|早|速|遅|暑|寒|熱|若|多|悪|白|黒|赤|青|広|狭|近|遠|強|弱|重|軽|甘|辛|痛|暗|汚|眠|怖|細|太|丸|硬|深|浅|薄|厚)いでした",
+   "title": {
+    "en": "い-adjective past: 〜かったです",
+    "vi": "Quá khứ tính từ đuôi い: 〜かったです"
+   },
+   "note": {
+    "en": "The past of an い-adjective is 〜かった: 楽しかったです, not 楽しいでした.",
+    "vi": "Quá khứ của tính từ đuôi い là 〜かった: 楽しかったです, không phải 楽しいでした."
+   },
+   "fix": "\\1かったです",
+   "good": [
+    "旅行は楽しかったです"
+   ],
+   "bad": [
+    "旅行は楽しいでした",
+    "昨日は寒いでした"
+   ]
+  },
+  {
+   "id": "i-adj-negative",
+   "level": 5,
+   "regex": "(素晴らし|あたらし|むずかし|うつくし|おもしろ|いそがし|めずらし|すばらし|美味し|柔らか|おおき|ちいさ|みじか|つめた|たのし|やさし|うれし|かなし|すくな|かわい|おいし|あかる|きたな|あぶな|さびし|ただし|大き|小さ|新し|冷た|楽し|難し|易し|優し|美し|嬉し|悲し|面白|忙し|少な|可愛|不味|明る|危な|寂し|欲し|正し|珍し|厳し|詳し|温か|暖か|涼し|ふる|たか|やす|ひく|なが|はや|おそ|あつ|さむ|わか|おお|わる|しろ|くろ|あか|あお|ひろ|せま|ちか|とお|つよ|よわ|かる|あま|まず|ねむ|こわ|ほし|古|高|安|低|長|短|早|速|遅|暑|寒|熱|若|多|悪|白|黒|赤|青|広|狭|近|遠|強|弱|重|軽|甘|辛|痛|暗|汚|眠|怖|細|太|丸|硬|深|浅|薄|厚)い(?:では|じゃ)(ありません|ないです)",
+   "title": {
+    "en": "い-adjective negative: 〜くない",
+    "vi": "Phủ định tính từ đuôi い: 〜くない"
+   },
+   "note": {
+    "en": "い-adjectives turn い into く for the negative: 高くありません or 高くないです, not 高いではありません.",
+    "vi": "Tính từ đuôi い đổi い thành く khi phủ định: 高くありません hoặc 高くないです, không phải 高いではありません."
+   },
+   "fix": "\\1く\\2",
+   "good": [
+    "高くありません",
+    "静かではありません"
+   ],
+   "bad": [
+    "この部屋は広いではありません",
+    "高いじゃないです"
+   ]
+  },
+  {
+   "id": "ii-past",
+   "level": 5,
+   "regex": "いい(かった|くない|くて|ければ)",
+   "title": {
+    "en": "いい conjugates as よい",
+    "vi": "いい chia theo よい"
+   },
+   "note": {
+    "en": "いい takes its forms from よい: よかった, よくない, よくて, よければ.",
+    "vi": "いい chia theo よい: よかった, よくない, よくて, よければ."
+   },
+   "fix": "よ\\1",
+   "good": [
+    "天気がよかった",
+    "いいですね"
+   ],
+   "bad": [
+    "天気がいいかった",
+    "あまりいいくない"
+   ]
+  },
+  {
+   "id": "na-adj-no",
+   "level": 5,
+   "regex": "(ゆうめい|かんたん|じょうず|にぎやか|じょうぶ|きれい|賑やか|しずか|べんり|ふべん|すてき|りっぱ|綺麗|静か|有名|便利|不便|簡単|上手|素敵|丈夫|立派)の(?=[一-鿿々〆ァ-ヺ])",
+   "title": {
+    "en": "な-adjective + な + noun",
+    "vi": "Tính từ đuôi な + な + danh từ"
+   },
+   "note": {
+    "en": "な-adjectives take な before a noun: 静かな町, 有名な人, not 静かの町.",
+    "vi": "Tính từ đuôi な cần な trước danh từ: 静かな町, 有名な人, không phải 静かの町."
+   },
+   "fix": "\\1な",
+   "good": [
+    "静かな町です",
+    "元気の源"
+   ],
+   "bad": [
+    "静かの町です",
+    "有名の人に会った"
+   ]
+  },
+  {
+   "id": "verb-desu",
+   "level": 5,
+   "regex": "(?:(?<=[一-鿿々〆])[うぐすぬぶむ]|(?<=[行書聞歩働置泣])く|(?<=[待持立])つ|(?<=[一-鿿々〆][いきしちにひみりぎびえけせてねべめれ])る|(?<![ぁ-ん一-鿿々〆])する)です",
+   "title": {
+    "en": "Verb + です",
+    "vi": "Động từ + です"
+   },
+   "note": {
+    "en": "です does not follow a verb. Use the ます form: 行きます, 食べます, not 行くです.",
+    "vi": "です không đi sau động từ. Dùng thể ます: 行きます, 食べます, không phải 行くです."
+   },
+   "good": [
+    "学校に行きます",
+    "大きいです",
+    "行くんです"
+   ],
+   "bad": [
+    "明日学校に行くです",
+    "毎日ご飯を食べるです"
+   ]
+  },
+  {
+   "id": "ga-suki",
+   "level": 5,
+   "regex": "(?<!こと)を(好き|嫌い|上手|下手|得意|苦手|すき|きらい|じょうず|へた)(です|だ|でした)",
+   "title": {
+    "en": "〜が好き / 〜が上手",
+    "vi": "〜が好き / 〜が上手"
+   },
+   "note": {
+    "en": "好き, 嫌い, 上手, 下手, 得意 and 苦手 mark what they are about with が: 猫が好きです.",
+    "vi": "好き, 嫌い, 上手, 下手, 得意, 苦手 đánh dấu đối tượng bằng が: 猫が好きです."
+   },
+   "fix": "が\\1\\2",
+   "good": [
+    "猫が好きです",
+    "彼女を好きになった"
+   ],
+   "bad": [
+    "猫を好きです",
+    "日本語を上手です"
+   ]
+  },
+  {
+   "id": "ga-wakaru",
+   "level": 5,
+   "regex": "を(分か|わか)(る|ります|りません|らない|った|りました)",
+   "title": {
+    "en": "〜が分かる",
+    "vi": "〜が分かる"
+   },
+   "note": {
+    "en": "分かる marks what is understood with が: 日本語が分かります.",
+    "vi": "分かる đánh dấu điều được hiểu bằng が: 日本語が分かります."
+   },
+   "fix": "が\\1\\2",
+   "good": [
+    "日本語が分かります"
+   ],
+   "bad": [
+    "日本語を分かります",
+    "意味をわからない"
+   ]
+  },
+  {
+   "id": "ga-dekiru",
+   "level": 4,
+   "regex": "を(できる|できます|できません|できない|出来る|出来ます|出来ません|出来ない)(?!だけ|限り|かぎり)",
+   "title": {
+    "en": "〜ができる",
+    "vi": "〜ができる"
+   },
+   "note": {
+    "en": "できる marks what someone can do with が: テニスができます.",
+    "vi": "できる đánh dấu việc làm được bằng が: テニスができます."
+   },
+   "fix": "が\\1",
+   "good": [
+    "テニスができます"
+   ],
+   "bad": [
+    "テニスをできます",
+    "料理をできない"
+   ]
+  },
+  {
+   "id": "ga-hoshii",
+   "level": 5,
+   "regex": "を(欲しい|ほしい)",
+   "title": {
+    "en": "〜が欲しい",
+    "vi": "〜が欲しい"
+   },
+   "note": {
+    "en": "欲しい marks what is wanted with が: 新しい車が欲しいです.",
+    "vi": "欲しい đánh dấu thứ muốn có bằng が: 新しい車が欲しいです."
+   },
+   "fix": "が\\1",
+   "good": [
+    "新しい車が欲しいです",
+    "来てほしい"
+   ],
+   "bad": [
+    "新しい車を欲しいです"
+   ]
+  },
+  {
+   "id": "de-action",
+   "level": 5,
+   "regex": "(レストラン|としょかん|がっこう|図書館|喫茶店|事務所|カフェ|学校|会社|部屋|公園|大学|教室|うち|ジム|台所|家|店|駅)に(勉強|仕事|食事|買い物|運動|練習|べんきょう|しごと)(します|する|しました|している|しています|した)",
+   "title": {
+    "en": "Place of an action: で",
+    "vi": "Nơi diễn ra hành động: で"
+   },
+   "note": {
+    "en": "The place where something is done takes で: 図書館で勉強します. に is for where something is or goes.",
+    "vi": "Nơi diễn ra hành động dùng で: 図書館で勉強します. に dùng cho nơi tồn tại hoặc nơi đến."
+   },
+   "fix": "\\1で\\2\\3",
+   "good": [
+    "図書館で勉強します",
+    "日本に勉強しに来ました"
+   ],
+   "bad": [
+    "図書館に勉強します",
+    "会社に仕事しています"
+   ]
+  },
+  {
+   "id": "iru-aru",
+   "level": 5,
+   "regex": "(お母さん|お父さん|ともだち|せんせい|子ども|子供|友達|先生|学生|彼女|店員|医者|ねこ|いぬ|猫|犬|鳥|魚|彼|兄|姉|弟|妹|母|父)(が|も|は)(あります|ありません|ありました|ある(?![一-鿿々〆])|あった(?![一-鿿々〆]))",
+   "title": {
+    "en": "People and animals: いる",
+    "vi": "Người và động vật: いる"
+   },
+   "note": {
+    "en": "For people and animals use いる/います; ある/あります is for things: 猫がいます, 本があります.",
+    "vi": "Với người và động vật dùng いる/います; ある/あります cho đồ vật: 猫がいます, 本があります."
+   },
+   "good": [
+    "猫がいます",
+    "本があります"
+   ],
+   "bad": [
+    "猫があります",
+    "友達がありません"
+   ]
+  },
+  {
+   "id": "time-ni",
+   "level": 5,
+   "regex": "(まいにち|あした|きょう|きのう|今日|明日|昨日|今朝|今晩|今夜|毎日|毎朝|毎晩)に(?![はもなとかけよつ限])",
+   "title": {
+    "en": "Relative time words take no に",
+    "vi": "Từ chỉ thời gian tương đối không dùng に"
+   },
+   "note": {
+    "en": "今日, 明日, 毎日, 来週 and other relative times take no に: 明日行きます. Dates and clock times do: 三時に.",
+    "vi": "今日, 明日, 毎日, 来週… không đi với に: 明日行きます. Ngày tháng và giờ thì có: 三時に."
+   },
+   "fix": "\\1",
+   "good": [
+    "明日行きます",
+    "明日には着く",
+    "三時に会いましょう"
+   ],
+   "bad": [
+    "明日に行きます",
+    "毎日に勉強します"
+   ]
+  },
+  {
+   "id": "double-particle",
+   "level": 5,
+   "regex": "(?:をが|がを|をを)(?=[一-鿿々〆ァ-ヺ])",
+   "title": {
+    "en": "Two case particles together",
+    "vi": "Hai trợ từ cách đi liền nhau"
+   },
+   "note": {
+    "en": "を and が do not stack: keep the one the verb needs (本を読む, 猫が好き).",
+    "vi": "を và が không đi liền nhau: giữ trợ từ động từ cần (本を読む, 猫が好き)."
+   },
+   "good": [
+    "本を読みます",
+    "では、また"
+   ],
+   "bad": [
+    "本をが読みます",
+    "水がを飲みたい"
+   ]
+  },
+  {
+   "id": "te-form",
+   "level": 5,
+   "regex": "(分かり|手伝い|かえり|つくり|あそび|つかい|ならい|書き|聞き|歩き|働き|置き|泣き|行き|飲み|読み|住み|休み|頼み|待ち|持ち|立ち|帰り|作り|取り|乗り|知り|入り|走り|座り|泳ぎ|急ぎ|遊び|呼び|飛び|選び|死に|買い|会い|言い|使い|習い|歌い|洗い|かき|のみ|よみ|まち|もち)て(?!え)",
+   "title": {
+    "en": "て-form of a う-verb",
+    "vi": "Thể て của động từ nhóm 1"
+   },
+   "note": {
+    "en": "う-verbs change their ending for て: 書く → 書いて, 飲む → 飲んで, 待つ → 待って, 帰る → 帰って.",
+    "vi": "Động từ nhóm 1 biến đổi đuôi khi chia thể て: 書く → 書いて, 飲む → 飲んで, 待つ → 待って, 帰る → 帰って."
+   },
+   "fixes": {
+    "書きて": "書いて",
+    "聞きて": "聞いて",
+    "歩きて": "歩いて",
+    "働きて": "働いて",
+    "置きて": "置いて",
+    "泣きて": "泣いて",
+    "行きて": "行って",
+    "飲みて": "飲んで",
+    "読みて": "読んで",
+    "住みて": "住んで",
+    "休みて": "休んで",
+    "頼みて": "頼んで",
+    "待ちて": "待って",
+    "持ちて": "持って",
+    "立ちて": "立って",
+    "帰りて": "帰って",
+    "作りて": "作って",
+    "取りて": "取って",
+    "乗りて": "乗って",
+    "知りて": "知って",
+    "分かりて": "分かって",
+    "入りて": "入って",
+    "走りて": "走って",
+    "座りて": "座って",
+    "泳ぎて": "泳いで",
+    "急ぎて": "急いで",
+    "遊びて": "遊んで",
+    "呼びて": "呼んで",
+    "飛びて": "飛んで",
+    "選びて": "選んで",
+    "死にて": "死んで",
+    "買いて": "買って",
+    "会いて": "会って",
+    "言いて": "言って",
+    "使いて": "使って",
+    "習いて": "習って",
+    "歌いて": "歌って",
+    "洗いて": "洗って",
+    "手伝いて": "手伝って",
+    "かきて": "かいて",
+    "のみて": "のんで",
+    "よみて": "よんで",
+    "まちて": "まって",
+    "もちて": "もって",
+    "かえりて": "かえって",
+    "つくりて": "つくって",
+    "あそびて": "あそんで",
+    "つかいて": "つかって",
+    "ならいて": "ならって"
+   },
+   "good": [
+    "手紙を書いて",
+    "起きて",
+    "見て"
+   ],
+   "bad": [
+    "手紙を書きてください",
+    "水を飲みて寝ました"
+   ]
+  }
+ ],
+ "patterns": [
+  {
+   "id": "teiru",
+   "level": 5,
+   "regex": "て(い|お)(る|ます|ました|た|ない|ません)|でい(る|ます)",
+   "title": {
+    "en": "〜ている: ongoing or a state",
+    "vi": "〜ている: đang diễn ra hoặc trạng thái"
+   },
+   "note": {
+    "en": "Verb て-form + いる: an action going on (食べています) or a state that holds (結婚しています).",
+    "vi": "Động từ thể て + いる: hành động đang diễn ra (食べています) hoặc trạng thái (結婚しています)."
+   }
+  },
+  {
+   "id": "tekudasai",
+   "level": 5,
+   "regex": "て(ください|下さい)|で(ください|下さい)",
+   "title": {
+    "en": "〜てください: please do",
+    "vi": "〜てください: hãy làm"
+   },
+   "note": {
+    "en": "Verb て-form + ください asks someone politely to do something.",
+    "vi": "Động từ thể て + ください: nhờ ai đó làm gì một cách lịch sự."
+   }
+  },
+  {
+   "id": "tai",
+   "level": 5,
+   "regex": "[いきしちにひみりぎびえけせてねべめれ]た(い|く|かった)",
+   "title": {
+    "en": "〜たい: want to",
+    "vi": "〜たい: muốn"
+   },
+   "note": {
+    "en": "Verb ます-stem + たい says what the speaker wants to do. It conjugates like an い-adjective (行きたくない).",
+    "vi": "Gốc động từ thể ます + たい: muốn làm gì. Chia như tính từ đuôi い (行きたくない)."
+   }
+  },
+  {
+   "id": "masenka",
+   "level": 5,
+   "regex": "ませんか",
+   "title": {
+    "en": "〜ませんか: invitation",
+    "vi": "〜ませんか: lời mời"
+   },
+   "note": {
+    "en": "A negative question with ません invites someone: won't you…?",
+    "vi": "Câu hỏi phủ định với ません dùng để mời: …không?"
+   }
+  },
+  {
+   "id": "mashou",
+   "level": 5,
+   "regex": "ましょう",
+   "title": {
+    "en": "〜ましょう: let's",
+    "vi": "〜ましょう: chúng ta hãy"
+   },
+   "note": {
+    "en": "ます-stem + ましょう suggests doing something together.",
+    "vi": "Gốc ます + ましょう: rủ cùng làm gì."
+   }
+  },
+  {
+   "id": "temoii",
+   "level": 5,
+   "regex": "て(も|は)(いい|良い|よろしい|かまわない|構わない)",
+   "title": {
+    "en": "〜てもいい: may",
+    "vi": "〜てもいい: được phép"
+   },
+   "note": {
+    "en": "て-form + もいい gives or asks permission: 入ってもいいですか.",
+    "vi": "Thể て + もいい: xin hoặc cho phép: 入ってもいいですか."
+   }
+  },
+  {
+   "id": "tewaikenai",
+   "level": 5,
+   "regex": "て(は|ちゃ)(いけ|だめ|ダメ|なら)|ちゃ(いけ|だめ)",
+   "title": {
+    "en": "〜てはいけない: must not",
+    "vi": "〜てはいけない: không được"
+   },
+   "note": {
+    "en": "て-form + はいけない forbids something.",
+    "vi": "Thể て + はいけない: cấm làm gì."
+   }
+  },
+  {
+   "id": "kara-reason",
+   "level": 5,
+   "regex": "(から)(?=[、,。]|$)|からです",
+   "title": {
+    "en": "〜から: because",
+    "vi": "〜から: vì"
+   },
+   "note": {
+    "en": "A clause + から gives the reason for what follows.",
+    "vi": "Mệnh đề + から nêu lý do cho vế sau."
+   }
+  },
+  {
+   "id": "yori-hou",
+   "level": 5,
+   "regex": "より[^。]{0,12}(ほう|方)が|(ほう|方)が[^。]{0,12}より",
+   "title": {
+    "en": "〜より〜のほうが: comparison",
+    "vi": "〜より〜のほうが: so sánh"
+   },
+   "note": {
+    "en": "A より B のほうが…: B is more … than A.",
+    "vi": "A より B のほうが…: B … hơn A."
+   }
+  },
+  {
+   "id": "mae-ni",
+   "level": 5,
+   "regex": "(る|う|く|ぐ|す|つ|ぬ|ぶ|む|の)(前|まえ)に",
+   "title": {
+    "en": "〜前に: before",
+    "vi": "〜前に: trước khi"
+   },
+   "note": {
+    "en": "Dictionary form or noun + の + 前に: before doing something.",
+    "vi": "Thể từ điển hoặc danh từ + の + 前に: trước khi."
+   }
+  },
+  {
+   "id": "ato-de",
+   "level": 5,
+   "regex": "(た|だ|の)(後|あと)で",
+   "title": {
+    "en": "〜後で: after",
+    "vi": "〜後で: sau khi"
+   },
+   "note": {
+    "en": "た-form or noun + の + 後で: after something.",
+    "vi": "Thể た hoặc danh từ + の + 後で: sau khi."
+   }
+  },
+  {
+   "id": "deshou",
+   "level": 5,
+   "regex": "でしょう|だろう",
+   "title": {
+    "en": "〜でしょう: probably",
+    "vi": "〜でしょう: có lẽ"
+   },
+   "note": {
+    "en": "でしょう (plain だろう) guesses: it will probably…",
+    "vi": "でしょう (thể thường だろう) phỏng đoán: có lẽ…"
+   }
+  },
+  {
+   "id": "dake",
+   "level": 5,
+   "regex": "だけ",
+   "title": {
+    "en": "〜だけ: only",
+    "vi": "〜だけ: chỉ"
+   },
+   "note": {
+    "en": "だけ limits: only this much.",
+    "vi": "だけ giới hạn: chỉ."
+   }
+  },
+  {
+   "id": "node",
+   "level": 4,
+   "regex": "ので",
+   "title": {
+    "en": "〜ので: since",
+    "vi": "〜ので: vì"
+   },
+   "note": {
+    "en": "ので gives a reason more softly than から, often in polite requests.",
+    "vi": "ので nêu lý do nhẹ nhàng hơn から, hay dùng khi nhờ vả lịch sự."
+   }
+  },
+  {
+   "id": "nakereba",
+   "level": 4,
+   "regex": "なければ(なら|なり|いけ)|なくては(なら|いけ)|なきゃ|なくちゃ|ないといけ",
+   "title": {
+    "en": "〜なければならない: must",
+    "vi": "〜なければならない: phải"
+   },
+   "note": {
+    "en": "ない-form without い + ければならない: something must be done.",
+    "vi": "Thể ない bỏ い + ければならない: phải làm gì."
+   }
+  },
+  {
+   "id": "koto-ga-aru",
+   "level": 4,
+   "regex": "(た|だ)ことが(ある|あります|ない|ありません|あった)",
+   "title": {
+    "en": "〜たことがある: have done",
+    "vi": "〜たことがある: đã từng"
+   },
+   "note": {
+    "en": "た-form + ことがある: something you have experienced.",
+    "vi": "Thể た + ことがある: đã từng làm gì."
+   }
+  },
+  {
+   "id": "tsumori",
+   "level": 4,
+   "regex": "つもり",
+   "title": {
+    "en": "〜つもり: intend to",
+    "vi": "〜つもり: định"
+   },
+   "note": {
+    "en": "Dictionary form + つもり: what you intend to do.",
+    "vi": "Thể từ điển + つもり: dự định làm gì."
+   }
+  },
+  {
+   "id": "to-omou",
+   "level": 4,
+   "regex": "と(思|おも)(う|います|った|いました|っています)",
+   "title": {
+    "en": "〜と思う: I think",
+    "vi": "〜と思う: tôi nghĩ"
+   },
+   "note": {
+    "en": "Plain form + と思う gives an opinion or a guess.",
+    "vi": "Thể thường + と思う: nêu ý kiến hoặc suy đoán."
+   }
+  },
+  {
+   "id": "kamoshirenai",
+   "level": 4,
+   "regex": "かもしれ(ない|ません|なかった)|かも(?=[。、]|$)",
+   "title": {
+    "en": "〜かもしれない: might",
+    "vi": "〜かもしれない: có thể"
+   },
+   "note": {
+    "en": "Plain form + かもしれない: it might be so.",
+    "vi": "Thể thường + かもしれない: có thể là."
+   }
+  },
+  {
+   "id": "sou-look",
+   "level": 4,
+   "regex": "[^っ]そう(だ|です|な|に)",
+   "title": {
+    "en": "〜そう: looks like",
+    "vi": "〜そう: trông có vẻ"
+   },
+   "note": {
+    "en": "ます-stem or adjective stem + そう: it looks as if (おいしそう). After a plain form, そう reports hearsay.",
+    "vi": "Gốc ます hoặc gốc tính từ + そう: trông có vẻ (おいしそう). Sau thể thường, そう là nghe nói."
+   }
+  },
+  {
+   "id": "ba",
+   "level": 4,
+   "regex": "[えけげせてねべめれ]ば(?![か])",
+   "title": {
+    "en": "〜ば: if",
+    "vi": "〜ば: nếu"
+   },
+   "note": {
+    "en": "The ば conditional: if A happens, B follows.",
+    "vi": "Điều kiện ば: nếu A thì B."
+   }
+  },
+  {
+   "id": "tara",
+   "level": 4,
+   "regex": "(た|だ|かった|でし)ら(?![しい])",
+   "title": {
+    "en": "〜たら: if, when",
+    "vi": "〜たら: nếu, khi"
+   },
+   "note": {
+    "en": "た-form + ら: if or once something happens.",
+    "vi": "Thể た + ら: nếu hoặc sau khi."
+   }
+  },
+  {
+   "id": "nara",
+   "level": 4,
+   "regex": "なら(?![ない])",
+   "title": {
+    "en": "〜なら: if it is",
+    "vi": "〜なら: nếu là"
+   },
+   "note": {
+    "en": "なら takes up a topic or condition: if that's the case.",
+    "vi": "なら nêu chủ đề hoặc điều kiện: nếu là vậy thì."
+   }
+  },
+  {
+   "id": "passive",
+   "level": 4,
+   "regex": "[あかがさたなばまらわ]れ(る|ます|た|ました|て)|られ(る|ます|た|ました|て)",
+   "title": {
+    "en": "Passive 〜られる",
+    "vi": "Bị động 〜られる"
+   },
+   "note": {
+    "en": "The passive: something is done to the subject, often unwelcome (雨に降られた).",
+    "vi": "Bị động: chủ ngữ chịu tác động, thường là điều không mong muốn (雨に降られた)."
+   }
+  },
+  {
+   "id": "causative",
+   "level": 4,
+   "regex": "[あかがさたなばまらわ]せ(る|ます|た|ました|て)|させ(る|ます|た|ました|て)",
+   "title": {
+    "en": "Causative 〜させる",
+    "vi": "Sai khiến 〜させる"
+   },
+   "note": {
+    "en": "The causative: make or let someone do something.",
+    "vi": "Thể sai khiến: bắt hoặc cho phép ai làm gì."
+   }
+  },
+  {
+   "id": "teshimau",
+   "level": 4,
+   "regex": "て(しま|しまい)|で(しま|しまい)|ちゃ(う|った|います)|じゃ(う|った)",
+   "title": {
+    "en": "〜てしまう: end up, regret",
+    "vi": "〜てしまう: lỡ, xong mất"
+   },
+   "note": {
+    "en": "て-form + しまう: something is done completely, or happened to your regret.",
+    "vi": "Thể て + しまう: làm xong hoàn toàn, hoặc lỡ làm (tiếc nuối)."
+   }
+  },
+  {
+   "id": "teoku",
+   "level": 4,
+   "regex": "て(おく|おき|おいた|おいて)|で(おく|おき|おいた)|と(く|いた|いて)(?=[。、]|$)",
+   "title": {
+    "en": "〜ておく: do in advance",
+    "vi": "〜ておく: làm sẵn"
+   },
+   "note": {
+    "en": "て-form + おく: do something ahead of time, or leave it as it is.",
+    "vi": "Thể て + おく: làm sẵn trước, hoặc để nguyên."
+   }
+  },
+  {
+   "id": "temiru",
+   "level": 4,
+   "regex": "て(みる|みます|みた|みたい|みて|みましょう)|で(みる|みます|みた|みて)",
+   "title": {
+    "en": "〜てみる: try",
+    "vi": "〜てみる: thử"
+   },
+   "note": {
+    "en": "て-form + みる: try doing something to see how it is.",
+    "vi": "Thể て + みる: thử làm xem sao."
+   }
+  },
+  {
+   "id": "giving",
+   "level": 4,
+   "regex": "て(あげ|くれ|もら|くださ|いただ)|で(あげ|くれ|もら)",
+   "title": {
+    "en": "〜てあげる/くれる/もらう: favours",
+    "vi": "〜てあげる/くれる/もらう: cho/nhận hành động"
+   },
+   "note": {
+    "en": "て-form + あげる (I do for others), くれる (others do for me), もらう (I get done).",
+    "vi": "Thể て + あげる (làm cho người khác), くれる (người khác làm cho mình), もらう (nhờ được làm)."
+   }
+  },
+  {
+   "id": "sugiru",
+   "level": 4,
+   "regex": "すぎ(る|ます|た|ました|て)|過ぎ(る|ます|た|ました|て)",
+   "title": {
+    "en": "〜すぎる: too much",
+    "vi": "〜すぎる: quá"
+   },
+   "note": {
+    "en": "ます-stem or adjective stem + すぎる: too much, more than is good.",
+    "vi": "Gốc ます hoặc gốc tính từ + すぎる: quá mức."
+   }
+  },
+  {
+   "id": "yasui",
+   "level": 4,
+   "regex": "[いきしちにひみりぎびえけせてねべめれ](やす|にく)(い|く|かった)",
+   "title": {
+    "en": "〜やすい / 〜にくい: easy / hard to",
+    "vi": "〜やすい / 〜にくい: dễ / khó"
+   },
+   "note": {
+    "en": "ます-stem + やすい (easy to) or にくい (hard to).",
+    "vi": "Gốc ます + やすい (dễ) hoặc にくい (khó)."
+   }
+  },
+  {
+   "id": "koto-ga-dekiru",
+   "level": 4,
+   "regex": "ことが(でき|出来)",
+   "title": {
+    "en": "〜ことができる: can",
+    "vi": "〜ことができる: có thể"
+   },
+   "note": {
+    "en": "Dictionary form + ことができる: be able to.",
+    "vi": "Thể từ điển + ことができる: có thể làm."
+   }
+  },
+  {
+   "id": "you-ni-naru",
+   "level": 4,
+   "regex": "ように(なる|なり|なった|なって)",
+   "title": {
+    "en": "〜ようになる: come to",
+    "vi": "〜ようになる: trở nên, đã có thể"
+   },
+   "note": {
+    "en": "Dictionary or potential form + ようになる: a change that came about.",
+    "vi": "Thể từ điển hoặc khả năng + ようになる: sự thay đổi dần dần."
+   }
+  },
+  {
+   "id": "temo",
+   "level": 4,
+   "regex": "て(も)(?![いよらかう])|で(も)(?=[、,])|くても",
+   "title": {
+    "en": "〜ても: even if",
+    "vi": "〜ても: dù"
+   },
+   "note": {
+    "en": "て-form + も: even if, even though.",
+    "vi": "Thể て + も: dù, cho dù."
+   }
+  },
+  {
+   "id": "shika",
+   "level": 4,
+   "regex": "しか[^。]{0,10}(ない|ません|なかった)",
+   "title": {
+    "en": "〜しか〜ない: only",
+    "vi": "〜しか〜ない: chỉ"
+   },
+   "note": {
+    "en": "しか with a negative verb: nothing but, only.",
+    "vi": "しか đi với động từ phủ định: chỉ."
+   }
+  },
+  {
+   "id": "nagara",
+   "level": 4,
+   "regex": "[いきしちにひみりぎび]ながら",
+   "title": {
+    "en": "〜ながら: while",
+    "vi": "〜ながら: vừa… vừa"
+   },
+   "note": {
+    "en": "ます-stem + ながら: doing two things at once.",
+    "vi": "Gốc ます + ながら: làm hai việc cùng lúc."
+   }
+  },
+  {
+   "id": "tame-ni",
+   "level": 3,
+   "regex": "ために|為に",
+   "title": {
+    "en": "〜ために: for, in order to",
+    "vi": "〜ために: để, vì"
+   },
+   "note": {
+    "en": "Dictionary form or noun + の + ために: in order to, for the sake of.",
+    "vi": "Thể từ điển hoặc danh từ + の + ために: để, vì."
+   }
+  },
+  {
+   "id": "you-ni",
+   "level": 3,
+   "regex": "ように(?!なる|なり|なった|なって)",
+   "title": {
+    "en": "〜ように: so that",
+    "vi": "〜ように: để mà"
+   },
+   "note": {
+    "en": "Potential or negative form + ように: so that something happens or doesn't.",
+    "vi": "Thể khả năng hoặc phủ định + ように: để (không) xảy ra."
+   }
+  },
+  {
+   "id": "hazu",
+   "level": 3,
+   "regex": "はず",
+   "title": {
+    "en": "〜はず: should be",
+    "vi": "〜はず: chắc chắn là"
+   },
+   "note": {
+    "en": "Plain form + はず: what is expected to be true.",
+    "vi": "Thể thường + はず: điều được cho là chắc chắn."
+   }
+  },
+  {
+   "id": "rashii",
+   "level": 3,
+   "regex": "らしい",
+   "title": {
+    "en": "〜らしい: apparently, typical of",
+    "vi": "〜らしい: nghe nói, đúng kiểu"
+   },
+   "note": {
+    "en": "Plain form + らしい: it seems, from what I hear; noun + らしい: typical of.",
+    "vi": "Thể thường + らしい: nghe nói; danh từ + らしい: đúng chất."
+   }
+  },
+  {
+   "id": "mitai",
+   "level": 3,
+   "regex": "みたい",
+   "title": {
+    "en": "〜みたい: seems like",
+    "vi": "〜みたい: hình như, giống như"
+   },
+   "note": {
+    "en": "Plain form + みたい: it seems, or it is like (casual ようだ).",
+    "vi": "Thể thường + みたい: hình như, giống như (thân mật của ようだ)."
+   }
+  },
+  {
+   "id": "you-da",
+   "level": 3,
+   "regex": "ようだ|ようです|ような|ように見",
+   "title": {
+    "en": "〜ようだ: it seems",
+    "vi": "〜ようだ: dường như"
+   },
+   "note": {
+    "en": "Plain form (noun + の) + ようだ: it seems, judging by what you see.",
+    "vi": "Thể thường (danh từ + の) + ようだ: dường như."
+   }
+  },
+  {
+   "id": "bakari",
+   "level": 3,
+   "regex": "ばかり",
+   "title": {
+    "en": "〜ばかり: nothing but, just",
+    "vi": "〜ばかり: toàn, vừa mới"
+   },
+   "note": {
+    "en": "Noun + ばかり: nothing but; た-form + ばかり: have just done.",
+    "vi": "Danh từ + ばかり: toàn là; thể た + ばかり: vừa mới."
+   }
+  },
+  {
+   "id": "noni",
+   "level": 3,
+   "regex": "のに",
+   "title": {
+    "en": "〜のに: although",
+    "vi": "〜のに: vậy mà"
+   },
+   "note": {
+    "en": "Plain form + のに: although, with surprise or regret.",
+    "vi": "Thể thường + のに: vậy mà (ngạc nhiên, tiếc nuối)."
+   }
+  },
+  {
+   "id": "zuni",
+   "level": 3,
+   "regex": "ずに",
+   "title": {
+    "en": "〜ずに: without",
+    "vi": "〜ずに: mà không"
+   },
+   "note": {
+    "en": "ない-stem + ずに: without doing.",
+    "vi": "Gốc ない + ずに: mà không làm."
+   }
+  },
+  {
+   "id": "mama",
+   "level": 3,
+   "regex": "まま",
+   "title": {
+    "en": "〜まま: as it is",
+    "vi": "〜まま: để nguyên"
+   },
+   "note": {
+    "en": "た-form or noun + の + まま: leaving things as they are.",
+    "vi": "Thể た hoặc danh từ + の + まま: giữ nguyên trạng thái."
+   }
+  },
+  {
+   "id": "ni-tsuite",
+   "level": 3,
+   "regex": "について|に就いて",
+   "title": {
+    "en": "〜について: about",
+    "vi": "〜について: về"
+   },
+   "note": {
+    "en": "Noun + について: about, concerning.",
+    "vi": "Danh từ + について: về."
+   }
+  },
+  {
+   "id": "ni-yotte",
+   "level": 3,
+   "regex": "によって|により|による",
+   "title": {
+    "en": "〜によって: by, depending on",
+    "vi": "〜によって: bởi, tùy theo"
+   },
+   "note": {
+    "en": "Noun + によって: by (an agent or means), or depending on.",
+    "vi": "Danh từ + によって: bởi, bằng, hoặc tùy theo."
+   }
+  },
+  {
+   "id": "okage",
+   "level": 3,
+   "regex": "おかげ|お陰",
+   "title": {
+    "en": "〜おかげで: thanks to",
+    "vi": "〜おかげで: nhờ"
+   },
+   "note": {
+    "en": "Plain form or noun + の + おかげで: thanks to.",
+    "vi": "Thể thường hoặc danh từ + の + おかげで: nhờ có."
+   }
+  },
+  {
+   "id": "sei",
+   "level": 3,
+   "regex": "せいで|せいだ",
+   "title": {
+    "en": "〜せいで: because of (blame)",
+    "vi": "〜せいで: tại vì"
+   },
+   "note": {
+    "en": "Plain form or noun + の + せいで: because of, laying the blame.",
+    "vi": "Thể thường hoặc danh từ + の + せいで: tại vì (đổ lỗi)."
+   }
+  },
+  {
+   "id": "tokoro",
+   "level": 3,
+   "regex": "ところ(だ|です|に|で)",
+   "title": {
+    "en": "〜ところ: just about to, just did",
+    "vi": "〜ところ: sắp, đang, vừa"
+   },
+   "note": {
+    "en": "Dictionary form + ところ: about to; ている + ところ: in the middle of; た + ところ: just did.",
+    "vi": "Thể từ điển + ところ: sắp; ている + ところ: đang; た + ところ: vừa."
+   }
+  },
+  {
+   "id": "keigo-sonkei",
+   "level": 3,
+   "regex": "(いらっしゃ|おっしゃ|召し上が|ご覧にな|なさ)|お[一-鿿ぁ-ん]+にな(る|ります|りました)",
+   "title": {
+    "en": "Respectful language (尊敬語)",
+    "vi": "Tôn kính ngữ (尊敬語)"
+   },
+   "note": {
+    "en": "Respectful verbs raise the person you talk about: いらっしゃる, おっしゃる, 召し上がる, お〜になる.",
+    "vi": "Động từ tôn kính nâng người được nói đến: いらっしゃる, おっしゃる, 召し上がる, お〜になる."
+   }
+  },
+  {
+   "id": "keigo-kenjou",
+   "level": 3,
+   "regex": "(参り|伺い|伺う|申し|いたし|致し|拝見|おり(ます|まし))|お[一-鿿ぁ-ん]+(します|しました|する)",
+   "title": {
+    "en": "Humble language (謙譲語)",
+    "vi": "Khiêm nhường ngữ (謙譲語)"
+   },
+   "note": {
+    "en": "Humble verbs lower yourself: 参ります, 申します, いたします, お〜します.",
+    "vi": "Động từ khiêm nhường hạ mình xuống: 参ります, 申します, いたします, お〜します."
+   }
+  }
+ ],
+ "counters": {
+  "numbers": "[0-9０-９一二三四五六七八九十百千何]+|ひと|ふた|いっ|いち|に|さん|よん|ご|ろっ|なな|はっ|きゅう|じゅっ|なん",
+  "counters": "つ人個冊匹台尾本杯枚着羽足軒頭",
+  "nouns": {
+   "本": "冊",
+   "雑誌": "冊",
+   "ノート": "冊",
+   "辞書": "冊",
+   "教科書": "冊",
+   "ペン": "本",
+   "鉛筆": "本",
+   "傘": "本",
+   "瓶": "本",
+   "ビール": "本",
+   "木": "本",
+   "映画": "本",
+   "ネクタイ": "本",
+   "紙": "枚",
+   "切手": "枚",
+   "写真": "枚",
+   "シャツ": "枚",
+   "皿": "枚",
+   "切符": "枚",
+   "チケット": "枚",
+   "葉書": "枚",
+   "猫": "匹",
+   "犬": "匹",
+   "魚": "匹|尾",
+   "虫": "匹",
+   "馬": "頭",
+   "牛": "頭|匹",
+   "象": "頭",
+   "車": "台",
+   "自転車": "台",
+   "テレビ": "台",
+   "パソコン": "台",
+   "冷蔵庫": "台",
+   "学生": "人",
+   "子供": "人",
+   "先生": "人",
+   "友達": "人",
+   "女性": "人",
+   "男性": "人",
+   "鳥": "羽",
+   "鶏": "羽",
+   "靴": "足",
+   "靴下": "足",
+   "コーヒー": "杯",
+   "牛乳": "杯|本",
+   "水": "杯",
+   "お茶": "杯",
+   "ご飯": "杯",
+   "家": "軒",
+   "服": "着",
+   "コート": "着",
+   "りんご": "個|つ",
+   "卵": "個|つ",
+   "ケーキ": "個|つ"
+  },
+  "title": {
+   "en": "Counter word",
+   "vi": "Trợ số từ"
+  },
+  "note": {
+   "en": "%1$@ is counted with %2$@.",
+   "vi": "%1$@ đếm bằng %2$@."
+  }
+ }
+}

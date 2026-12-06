@@ -1,0 +1,18 @@
+JMdict and KANJIDIC2
+
+This app uses the JMdict/EDICT and KANJIDIC dictionary files. These files are the
+property of the Electronic Dictionary Research and Development Group (EDRDG), and are
+used in conformance with the Group's licence:
+https://www.edrdg.org/edrdg/licence.html
+
+They are made available under a Creative Commons Attribution-ShareAlike 4.0
+International licence (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+
+The meanings, readings and kanji data in Nihongo are derived from these files (trimmed
+to the common senses by tools/prepare-data.py) and are shared under the same licence.
+
+Pitch accents come from Kanjium (https://github.com/mifunetoshiro/kanjium), also
+CC BY-SA 4.0.
+
+JLPT vocabulary levels come from Jonathan Waller's lists (https://www.tanos.co.uk/jlpt/),
+via stephenmk/yomitan-jlpt-vocab, used under CC BY.

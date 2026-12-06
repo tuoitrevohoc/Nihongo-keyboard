@@ -1,0 +1,1501 @@
+[
+ {
+  "id": "teiru",
+  "level": 5,
+  "structure": "Verb (て-form) + いる",
+  "examples": [
+   {
+    "ja": "今、ご飯を食べています。"
+   },
+   {
+    "ja": "姉は結婚しています。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ている: ongoing or a state",
+    "category": "",
+    "explanation": "Verb て-form + いる: an action going on (食べています) or a state that holds (結婚しています).",
+    "examples": [
+     "I'm eating now.",
+     "My older sister is married."
+    ]
+   },
+   "vi": {
+    "title": "〜ている: đang diễn ra hoặc trạng thái",
+    "category": "",
+    "explanation": "Động từ thể て + いる: hành động đang diễn ra (食べています) hoặc trạng thái (結婚しています).",
+    "examples": [
+     "Bây giờ tôi đang ăn cơm.",
+     "Chị tôi đã kết hôn."
+    ]
+   }
+  }
+ },
+ {
+  "id": "tekudasai",
+  "level": 5,
+  "structure": "Verb (て-form) + ください",
+  "examples": [
+   {
+    "ja": "ここに名前を書いてください。"
+   },
+   {
+    "ja": "ちょっと待ってください。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜てください: please do",
+    "category": "",
+    "explanation": "Verb て-form + ください asks someone politely to do something.",
+    "examples": [
+     "Please write your name here.",
+     "Please wait a moment."
+    ]
+   },
+   "vi": {
+    "title": "〜てください: hãy làm",
+    "category": "",
+    "explanation": "Động từ thể て + ください: nhờ ai đó làm gì một cách lịch sự.",
+    "examples": [
+     "Hãy viết tên vào đây.",
+     "Xin chờ một chút."
+    ]
+   }
+  }
+ },
+ {
+  "id": "tai",
+  "level": 5,
+  "structure": "Verb (ます-stem) + たい",
+  "examples": [
+   {
+    "ja": "日本に行きたいです。"
+   },
+   {
+    "ja": "何も食べたくない。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜たい: want to",
+    "category": "",
+    "explanation": "Verb ます-stem + たい says what the speaker wants to do. It conjugates like an い-adjective (行きたくない).",
+    "examples": [
+     "I want to go to Japan.",
+     "I don't want to eat anything."
+    ]
+   },
+   "vi": {
+    "title": "〜たい: muốn",
+    "category": "",
+    "explanation": "Gốc động từ thể ます + たい: muốn làm gì. Chia như tính từ đuôi い (行きたくない).",
+    "examples": [
+     "Tôi muốn đi Nhật.",
+     "Tôi không muốn ăn gì cả."
+    ]
+   }
+  }
+ },
+ {
+  "id": "masenka",
+  "level": 5,
+  "structure": "Verb (ます-stem) + ませんか",
+  "examples": [
+   {
+    "ja": "一緒に映画を見ませんか。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ませんか: invitation",
+    "category": "",
+    "explanation": "A negative question with ません invites someone: won't you…?",
+    "examples": [
+     "Would you like to see a movie together?"
+    ]
+   },
+   "vi": {
+    "title": "〜ませんか: lời mời",
+    "category": "",
+    "explanation": "Câu hỏi phủ định với ません dùng để mời: …không?",
+    "examples": [
+     "Cùng đi xem phim không?"
+    ]
+   }
+  }
+ },
+ {
+  "id": "mashou",
+  "level": 5,
+  "structure": "Verb (ます-stem) + ましょう",
+  "examples": [
+   {
+    "ja": "少し休みましょう。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ましょう: let's",
+    "category": "",
+    "explanation": "ます-stem + ましょう suggests doing something together.",
+    "examples": [
+     "Let's take a short break."
+    ]
+   },
+   "vi": {
+    "title": "〜ましょう: chúng ta hãy",
+    "category": "",
+    "explanation": "Gốc ます + ましょう: rủ cùng làm gì.",
+    "examples": [
+     "Chúng ta nghỉ một chút nhé."
+    ]
+   }
+  }
+ },
+ {
+  "id": "temoii",
+  "level": 5,
+  "structure": "Verb (て-form) + もいい",
+  "examples": [
+   {
+    "ja": "ここで写真を撮ってもいいですか。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜てもいい: may",
+    "category": "",
+    "explanation": "て-form + もいい gives or asks permission: 入ってもいいですか.",
+    "examples": [
+     "May I take photos here?"
+    ]
+   },
+   "vi": {
+    "title": "〜てもいい: được phép",
+    "category": "",
+    "explanation": "Thể て + もいい: xin hoặc cho phép: 入ってもいいですか.",
+    "examples": [
+     "Tôi chụp ảnh ở đây được không?"
+    ]
+   }
+  }
+ },
+ {
+  "id": "tewaikenai",
+  "level": 5,
+  "structure": "Verb (て-form) + はいけない",
+  "examples": [
+   {
+    "ja": "ここでたばこを吸ってはいけません。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜てはいけない: must not",
+    "category": "",
+    "explanation": "て-form + はいけない forbids something.",
+    "examples": [
+     "You must not smoke here."
+    ]
+   },
+   "vi": {
+    "title": "〜てはいけない: không được",
+    "category": "",
+    "explanation": "Thể て + はいけない: cấm làm gì.",
+    "examples": [
+     "Không được hút thuốc ở đây."
+    ]
+   }
+  }
+ },
+ {
+  "id": "kara-reason",
+  "level": 5,
+  "structure": "Clause + から",
+  "examples": [
+   {
+    "ja": "雨が降っているから、出かけません。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜から: because",
+    "category": "",
+    "explanation": "A clause + から gives the reason for what follows.",
+    "examples": [
+     "It's raining, so I won't go out."
+    ]
+   },
+   "vi": {
+    "title": "〜から: vì",
+    "category": "",
+    "explanation": "Mệnh đề + から nêu lý do cho vế sau.",
+    "examples": [
+     "Vì trời mưa nên tôi không ra ngoài."
+    ]
+   }
+  }
+ },
+ {
+  "id": "yori-hou",
+  "level": 5,
+  "structure": "A より B のほうが + Adj",
+  "examples": [
+   {
+    "ja": "電車よりバスのほうが安いです。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜より〜のほうが: comparison",
+    "category": "",
+    "explanation": "A より B のほうが…: B is more … than A.",
+    "examples": [
+     "The bus is cheaper than the train."
+    ]
+   },
+   "vi": {
+    "title": "〜より〜のほうが: so sánh",
+    "category": "",
+    "explanation": "A より B のほうが…: B … hơn A.",
+    "examples": [
+     "Xe buýt rẻ hơn tàu điện."
+    ]
+   }
+  }
+ },
+ {
+  "id": "mae-ni",
+  "level": 5,
+  "structure": "Verb (dictionary) / Noun の + 前に",
+  "examples": [
+   {
+    "ja": "寝る前に歯を磨きます。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜前に: before",
+    "category": "",
+    "explanation": "Dictionary form or noun + の + 前に: before doing something.",
+    "examples": [
+     "I brush my teeth before going to bed."
+    ]
+   },
+   "vi": {
+    "title": "〜前に: trước khi",
+    "category": "",
+    "explanation": "Thể từ điển hoặc danh từ + の + 前に: trước khi.",
+    "examples": [
+     "Tôi đánh răng trước khi ngủ."
+    ]
+   }
+  }
+ },
+ {
+  "id": "ato-de",
+  "level": 5,
+  "structure": "Verb (た-form) / Noun の + 後で",
+  "examples": [
+   {
+    "ja": "仕事の後で飲みに行きましょう。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜後で: after",
+    "category": "",
+    "explanation": "た-form or noun + の + 後で: after something.",
+    "examples": [
+     "Let's go for a drink after work."
+    ]
+   },
+   "vi": {
+    "title": "〜後で: sau khi",
+    "category": "",
+    "explanation": "Thể た hoặc danh từ + の + 後で: sau khi.",
+    "examples": [
+     "Sau giờ làm đi uống nhé."
+    ]
+   }
+  }
+ },
+ {
+  "id": "deshou",
+  "level": 5,
+  "structure": "Plain form + でしょう",
+  "examples": [
+   {
+    "ja": "明日は雨でしょう。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜でしょう: probably",
+    "category": "",
+    "explanation": "でしょう (plain だろう) guesses: it will probably…",
+    "examples": [
+     "It will probably rain tomorrow."
+    ]
+   },
+   "vi": {
+    "title": "〜でしょう: có lẽ",
+    "category": "",
+    "explanation": "でしょう (thể thường だろう) phỏng đoán: có lẽ…",
+    "examples": [
+     "Ngày mai có lẽ mưa."
+    ]
+   }
+  }
+ },
+ {
+  "id": "dake",
+  "level": 5,
+  "structure": "Noun + だけ",
+  "examples": [
+   {
+    "ja": "一つだけください。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜だけ: only",
+    "category": "",
+    "explanation": "だけ limits: only this much.",
+    "examples": [
+     "Just one, please."
+    ]
+   },
+   "vi": {
+    "title": "〜だけ: chỉ",
+    "category": "",
+    "explanation": "だけ giới hạn: chỉ.",
+    "examples": [
+     "Cho tôi một cái thôi."
+    ]
+   }
+  }
+ },
+ {
+  "id": "node",
+  "level": 4,
+  "structure": "Plain form (な-adj/noun + な) + ので",
+  "examples": [
+   {
+    "ja": "熱があるので、休みます。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ので: since",
+    "category": "",
+    "explanation": "ので gives a reason more softly than から, often in polite requests.",
+    "examples": [
+     "I have a fever, so I'll take the day off."
+    ]
+   },
+   "vi": {
+    "title": "〜ので: vì",
+    "category": "",
+    "explanation": "ので nêu lý do nhẹ nhàng hơn から, hay dùng khi nhờ vả lịch sự.",
+    "examples": [
+     "Vì bị sốt nên tôi nghỉ."
+    ]
+   }
+  }
+ },
+ {
+  "id": "nakereba",
+  "level": 4,
+  "structure": "Verb (ない-form −い) + ければならない",
+  "examples": [
+   {
+    "ja": "明日までにレポートを出さなければなりません。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜なければならない: must",
+    "category": "",
+    "explanation": "ない-form without い + ければならない: something must be done.",
+    "examples": [
+     "I have to hand in the report by tomorrow."
+    ]
+   },
+   "vi": {
+    "title": "〜なければならない: phải",
+    "category": "",
+    "explanation": "Thể ない bỏ い + ければならない: phải làm gì.",
+    "examples": [
+     "Tôi phải nộp báo cáo trước ngày mai."
+    ]
+   }
+  }
+ },
+ {
+  "id": "koto-ga-aru",
+  "level": 4,
+  "structure": "Verb (た-form) + ことがある",
+  "examples": [
+   {
+    "ja": "富士山に登ったことがあります。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜たことがある: have done",
+    "category": "",
+    "explanation": "た-form + ことがある: something you have experienced.",
+    "examples": [
+     "I have climbed Mount Fuji."
+    ]
+   },
+   "vi": {
+    "title": "〜たことがある: đã từng",
+    "category": "",
+    "explanation": "Thể た + ことがある: đã từng làm gì.",
+    "examples": [
+     "Tôi đã từng leo núi Phú Sĩ."
+    ]
+   }
+  }
+ },
+ {
+  "id": "tsumori",
+  "level": 4,
+  "structure": "Verb (dictionary / ない) + つもり",
+  "examples": [
+   {
+    "ja": "来年、日本へ留学するつもりです。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜つもり: intend to",
+    "category": "",
+    "explanation": "Dictionary form + つもり: what you intend to do.",
+    "examples": [
+     "I plan to study in Japan next year."
+    ]
+   },
+   "vi": {
+    "title": "〜つもり: định",
+    "category": "",
+    "explanation": "Thể từ điển + つもり: dự định làm gì.",
+    "examples": [
+     "Năm sau tôi định đi du học Nhật."
+    ]
+   }
+  }
+ },
+ {
+  "id": "to-omou",
+  "level": 4,
+  "structure": "Plain form + と思う",
+  "examples": [
+   {
+    "ja": "彼は来ないと思います。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜と思う: I think",
+    "category": "",
+    "explanation": "Plain form + と思う gives an opinion or a guess.",
+    "examples": [
+     "I don't think he'll come."
+    ]
+   },
+   "vi": {
+    "title": "〜と思う: tôi nghĩ",
+    "category": "",
+    "explanation": "Thể thường + と思う: nêu ý kiến hoặc suy đoán.",
+    "examples": [
+     "Tôi nghĩ anh ấy sẽ không đến."
+    ]
+   }
+  }
+ },
+ {
+  "id": "kamoshirenai",
+  "level": 4,
+  "structure": "Plain form + かもしれない",
+  "examples": [
+   {
+    "ja": "午後は雪が降るかもしれません。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜かもしれない: might",
+    "category": "",
+    "explanation": "Plain form + かもしれない: it might be so.",
+    "examples": [
+     "It might snow in the afternoon."
+    ]
+   },
+   "vi": {
+    "title": "〜かもしれない: có thể",
+    "category": "",
+    "explanation": "Thể thường + かもしれない: có thể là.",
+    "examples": [
+     "Chiều nay có thể có tuyết."
+    ]
+   }
+  }
+ },
+ {
+  "id": "sou-look",
+  "level": 4,
+  "structure": "Verb (ます-stem) / Adj stem + そう",
+  "examples": [
+   {
+    "ja": "このケーキはおいしそうですね。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜そう: looks like",
+    "category": "",
+    "explanation": "ます-stem or adjective stem + そう: it looks as if (おいしそう). After a plain form, そう reports hearsay.",
+    "examples": [
+     "This cake looks delicious."
+    ]
+   },
+   "vi": {
+    "title": "〜そう: trông có vẻ",
+    "category": "",
+    "explanation": "Gốc ます hoặc gốc tính từ + そう: trông có vẻ (おいしそう). Sau thể thường, そう là nghe nói.",
+    "examples": [
+     "Cái bánh này trông ngon nhỉ."
+    ]
+   }
+  }
+ },
+ {
+  "id": "ba",
+  "level": 4,
+  "structure": "Verb (ば-form)",
+  "examples": [
+   {
+    "ja": "安ければ買います。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ば: if",
+    "category": "",
+    "explanation": "The ば conditional: if A happens, B follows.",
+    "examples": [
+     "If it's cheap, I'll buy it."
+    ]
+   },
+   "vi": {
+    "title": "〜ば: nếu",
+    "category": "",
+    "explanation": "Điều kiện ば: nếu A thì B.",
+    "examples": [
+     "Nếu rẻ thì tôi mua."
+    ]
+   }
+  }
+ },
+ {
+  "id": "tara",
+  "level": 4,
+  "structure": "Verb (た-form) + ら",
+  "examples": [
+   {
+    "ja": "駅に着いたら、電話してください。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜たら: if, when",
+    "category": "",
+    "explanation": "た-form + ら: if or once something happens.",
+    "examples": [
+     "Call me when you get to the station."
+    ]
+   },
+   "vi": {
+    "title": "〜たら: nếu, khi",
+    "category": "",
+    "explanation": "Thể た + ら: nếu hoặc sau khi.",
+    "examples": [
+     "Đến ga thì gọi cho tôi nhé."
+    ]
+   }
+  }
+ },
+ {
+  "id": "nara",
+  "level": 4,
+  "structure": "Noun / Plain form + なら",
+  "examples": [
+   {
+    "ja": "京都に行くなら、秋がいいですよ。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜なら: if it is",
+    "category": "",
+    "explanation": "なら takes up a topic or condition: if that's the case.",
+    "examples": [
+     "If you're going to Kyoto, autumn is best."
+    ]
+   },
+   "vi": {
+    "title": "〜なら: nếu là",
+    "category": "",
+    "explanation": "なら nêu chủ đề hoặc điều kiện: nếu là vậy thì.",
+    "examples": [
+     "Nếu đi Kyoto thì mùa thu là đẹp nhất."
+    ]
+   }
+  }
+ },
+ {
+  "id": "passive",
+  "level": 4,
+  "structure": "Verb (passive)",
+  "examples": [
+   {
+    "ja": "先生に褒められました。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "Passive 〜られる",
+    "category": "",
+    "explanation": "The passive: something is done to the subject, often unwelcome (雨に降られた).",
+    "examples": [
+     "I was praised by the teacher."
+    ]
+   },
+   "vi": {
+    "title": "Bị động 〜られる",
+    "category": "",
+    "explanation": "Bị động: chủ ngữ chịu tác động, thường là điều không mong muốn (雨に降られた).",
+    "examples": [
+     "Tôi được thầy khen."
+    ]
+   }
+  }
+ },
+ {
+  "id": "causative",
+  "level": 4,
+  "structure": "Verb (causative)",
+  "examples": [
+   {
+    "ja": "母は弟に野菜を食べさせました。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "Causative 〜させる",
+    "category": "",
+    "explanation": "The causative: make or let someone do something.",
+    "examples": [
+     "My mother made my brother eat vegetables."
+    ]
+   },
+   "vi": {
+    "title": "Sai khiến 〜させる",
+    "category": "",
+    "explanation": "Thể sai khiến: bắt hoặc cho phép ai làm gì.",
+    "examples": [
+     "Mẹ bắt em trai ăn rau."
+    ]
+   }
+  }
+ },
+ {
+  "id": "teshimau",
+  "level": 4,
+  "structure": "Verb (て-form) + しまう",
+  "examples": [
+   {
+    "ja": "財布を忘れてしまいました。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜てしまう: end up, regret",
+    "category": "",
+    "explanation": "て-form + しまう: something is done completely, or happened to your regret.",
+    "examples": [
+     "I forgot my wallet."
+    ]
+   },
+   "vi": {
+    "title": "〜てしまう: lỡ, xong mất",
+    "category": "",
+    "explanation": "Thể て + しまう: làm xong hoàn toàn, hoặc lỡ làm (tiếc nuối).",
+    "examples": [
+     "Tôi lỡ quên ví mất rồi."
+    ]
+   }
+  }
+ },
+ {
+  "id": "teoku",
+  "level": 4,
+  "structure": "Verb (て-form) + おく",
+  "examples": [
+   {
+    "ja": "旅行の前にホテルを予約しておきます。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ておく: do in advance",
+    "category": "",
+    "explanation": "て-form + おく: do something ahead of time, or leave it as it is.",
+    "examples": [
+     "I'll book the hotel before the trip."
+    ]
+   },
+   "vi": {
+    "title": "〜ておく: làm sẵn",
+    "category": "",
+    "explanation": "Thể て + おく: làm sẵn trước, hoặc để nguyên.",
+    "examples": [
+     "Tôi đặt khách sạn trước chuyến đi."
+    ]
+   }
+  }
+ },
+ {
+  "id": "temiru",
+  "level": 4,
+  "structure": "Verb (て-form) + みる",
+  "examples": [
+   {
+    "ja": "この服を着てみてもいいですか。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜てみる: try",
+    "category": "",
+    "explanation": "て-form + みる: try doing something to see how it is.",
+    "examples": [
+     "May I try these clothes on?"
+    ]
+   },
+   "vi": {
+    "title": "〜てみる: thử",
+    "category": "",
+    "explanation": "Thể て + みる: thử làm xem sao.",
+    "examples": [
+     "Tôi mặc thử bộ này được không?"
+    ]
+   }
+  }
+ },
+ {
+  "id": "giving",
+  "level": 4,
+  "structure": "Verb (て-form) + あげる / くれる / もらう",
+  "examples": [
+   {
+    "ja": "友達が駅まで送ってくれました。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜てあげる/くれる/もらう: favours",
+    "category": "",
+    "explanation": "て-form + あげる (I do for others), くれる (others do for me), もらう (I get done).",
+    "examples": [
+     "My friend took me to the station."
+    ]
+   },
+   "vi": {
+    "title": "〜てあげる/くれる/もらう: cho/nhận hành động",
+    "category": "",
+    "explanation": "Thể て + あげる (làm cho người khác), くれる (người khác làm cho mình), もらう (nhờ được làm).",
+    "examples": [
+     "Bạn tôi đưa tôi ra ga."
+    ]
+   }
+  }
+ },
+ {
+  "id": "sugiru",
+  "level": 4,
+  "structure": "Verb (ます-stem) / Adj stem + すぎる",
+  "examples": [
+   {
+    "ja": "昨日は食べすぎました。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜すぎる: too much",
+    "category": "",
+    "explanation": "ます-stem or adjective stem + すぎる: too much, more than is good.",
+    "examples": [
+     "I ate too much yesterday."
+    ]
+   },
+   "vi": {
+    "title": "〜すぎる: quá",
+    "category": "",
+    "explanation": "Gốc ます hoặc gốc tính từ + すぎる: quá mức.",
+    "examples": [
+     "Hôm qua tôi ăn quá nhiều."
+    ]
+   }
+  }
+ },
+ {
+  "id": "yasui",
+  "level": 4,
+  "structure": "Verb (ます-stem) + やすい / にくい",
+  "examples": [
+   {
+    "ja": "このペンは書きやすいです。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜やすい / 〜にくい: easy / hard to",
+    "category": "",
+    "explanation": "ます-stem + やすい (easy to) or にくい (hard to).",
+    "examples": [
+     "This pen is easy to write with."
+    ]
+   },
+   "vi": {
+    "title": "〜やすい / 〜にくい: dễ / khó",
+    "category": "",
+    "explanation": "Gốc ます + やすい (dễ) hoặc にくい (khó).",
+    "examples": [
+     "Cây bút này dễ viết."
+    ]
+   }
+  }
+ },
+ {
+  "id": "koto-ga-dekiru",
+  "level": 4,
+  "structure": "Verb (dictionary) + ことができる",
+  "examples": [
+   {
+    "ja": "私は漢字を読むことができます。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ことができる: can",
+    "category": "",
+    "explanation": "Dictionary form + ことができる: be able to.",
+    "examples": [
+     "I can read kanji."
+    ]
+   },
+   "vi": {
+    "title": "〜ことができる: có thể",
+    "category": "",
+    "explanation": "Thể từ điển + ことができる: có thể làm.",
+    "examples": [
+     "Tôi có thể đọc kanji."
+    ]
+   }
+  }
+ },
+ {
+  "id": "you-ni-naru",
+  "level": 4,
+  "structure": "Verb + ようになる",
+  "examples": [
+   {
+    "ja": "日本語が話せるようになりました。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ようになる: come to",
+    "category": "",
+    "explanation": "Dictionary or potential form + ようになる: a change that came about.",
+    "examples": [
+     "I've become able to speak Japanese."
+    ]
+   },
+   "vi": {
+    "title": "〜ようになる: trở nên, đã có thể",
+    "category": "",
+    "explanation": "Thể từ điển hoặc khả năng + ようになる: sự thay đổi dần dần.",
+    "examples": [
+     "Tôi đã nói được tiếng Nhật."
+    ]
+   }
+  }
+ },
+ {
+  "id": "temo",
+  "level": 4,
+  "structure": "Verb / Adj (て-form) + も",
+  "examples": [
+   {
+    "ja": "雨が降っても行きます。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ても: even if",
+    "category": "",
+    "explanation": "て-form + も: even if, even though.",
+    "examples": [
+     "I'll go even if it rains."
+    ]
+   },
+   "vi": {
+    "title": "〜ても: dù",
+    "category": "",
+    "explanation": "Thể て + も: dù, cho dù.",
+    "examples": [
+     "Dù mưa tôi vẫn đi."
+    ]
+   }
+  }
+ },
+ {
+  "id": "shika",
+  "level": 4,
+  "structure": "Noun + しか + negative",
+  "examples": [
+   {
+    "ja": "お金が百円しかありません。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜しか〜ない: only",
+    "category": "",
+    "explanation": "しか with a negative verb: nothing but, only.",
+    "examples": [
+     "I only have a hundred yen."
+    ]
+   },
+   "vi": {
+    "title": "〜しか〜ない: chỉ",
+    "category": "",
+    "explanation": "しか đi với động từ phủ định: chỉ.",
+    "examples": [
+     "Tôi chỉ có một trăm yên."
+    ]
+   }
+  }
+ },
+ {
+  "id": "nagara",
+  "level": 4,
+  "structure": "Verb (ます-stem) + ながら",
+  "examples": [
+   {
+    "ja": "音楽を聞きながら勉強します。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ながら: while",
+    "category": "",
+    "explanation": "ます-stem + ながら: doing two things at once.",
+    "examples": [
+     "I study while listening to music."
+    ]
+   },
+   "vi": {
+    "title": "〜ながら: vừa… vừa",
+    "category": "",
+    "explanation": "Gốc ます + ながら: làm hai việc cùng lúc.",
+    "examples": [
+     "Tôi vừa nghe nhạc vừa học."
+    ]
+   }
+  }
+ },
+ {
+  "id": "tame-ni",
+  "level": 3,
+  "structure": "Verb (dictionary) / Noun の + ために",
+  "examples": [
+   {
+    "ja": "家を買うために貯金しています。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ために: for, in order to",
+    "category": "",
+    "explanation": "Dictionary form or noun + の + ために: in order to, for the sake of.",
+    "examples": [
+     "I'm saving to buy a house."
+    ]
+   },
+   "vi": {
+    "title": "〜ために: để, vì",
+    "category": "",
+    "explanation": "Thể từ điển hoặc danh từ + の + ために: để, vì.",
+    "examples": [
+     "Tôi tiết kiệm để mua nhà."
+    ]
+   }
+  }
+ },
+ {
+  "id": "you-ni",
+  "level": 3,
+  "structure": "Verb (potential / ない) + ように",
+  "examples": [
+   {
+    "ja": "忘れないようにメモします。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ように: so that",
+    "category": "",
+    "explanation": "Potential or negative form + ように: so that something happens or doesn't.",
+    "examples": [
+     "I'll write it down so I don't forget."
+    ]
+   },
+   "vi": {
+    "title": "〜ように: để mà",
+    "category": "",
+    "explanation": "Thể khả năng hoặc phủ định + ように: để (không) xảy ra.",
+    "examples": [
+     "Tôi ghi lại để không quên."
+    ]
+   }
+  }
+ },
+ {
+  "id": "hazu",
+  "level": 3,
+  "structure": "Plain form + はず",
+  "examples": [
+   {
+    "ja": "彼はもう着いたはずです。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜はず: should be",
+    "category": "",
+    "explanation": "Plain form + はず: what is expected to be true.",
+    "examples": [
+     "He should have arrived by now."
+    ]
+   },
+   "vi": {
+    "title": "〜はず: chắc chắn là",
+    "category": "",
+    "explanation": "Thể thường + はず: điều được cho là chắc chắn.",
+    "examples": [
+     "Chắc anh ấy đã đến rồi."
+    ]
+   }
+  }
+ },
+ {
+  "id": "rashii",
+  "level": 3,
+  "structure": "Plain form / Noun + らしい",
+  "examples": [
+   {
+    "ja": "明日は休みらしいです。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜らしい: apparently, typical of",
+    "category": "",
+    "explanation": "Plain form + らしい: it seems, from what I hear; noun + らしい: typical of.",
+    "examples": [
+     "Apparently tomorrow is a holiday."
+    ]
+   },
+   "vi": {
+    "title": "〜らしい: nghe nói, đúng kiểu",
+    "category": "",
+    "explanation": "Thể thường + らしい: nghe nói; danh từ + らしい: đúng chất.",
+    "examples": [
+     "Nghe nói ngày mai được nghỉ."
+    ]
+   }
+  }
+ },
+ {
+  "id": "mitai",
+  "level": 3,
+  "structure": "Plain form / Noun + みたい",
+  "examples": [
+   {
+    "ja": "外は寒いみたいです。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜みたい: seems like",
+    "category": "",
+    "explanation": "Plain form + みたい: it seems, or it is like (casual ようだ).",
+    "examples": [
+     "It seems cold outside."
+    ]
+   },
+   "vi": {
+    "title": "〜みたい: hình như, giống như",
+    "category": "",
+    "explanation": "Thể thường + みたい: hình như, giống như (thân mật của ようだ).",
+    "examples": [
+     "Hình như ngoài trời lạnh."
+    ]
+   }
+  }
+ },
+ {
+  "id": "you-da",
+  "level": 3,
+  "structure": "Plain form + ようだ",
+  "examples": [
+   {
+    "ja": "誰もいないようです。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ようだ: it seems",
+    "category": "",
+    "explanation": "Plain form (noun + の) + ようだ: it seems, judging by what you see.",
+    "examples": [
+     "It seems nobody is here."
+    ]
+   },
+   "vi": {
+    "title": "〜ようだ: dường như",
+    "category": "",
+    "explanation": "Thể thường (danh từ + の) + ようだ: dường như.",
+    "examples": [
+     "Dường như không có ai."
+    ]
+   }
+  }
+ },
+ {
+  "id": "bakari",
+  "level": 3,
+  "structure": "Noun + ばかり / Verb (た) + ばかり",
+  "examples": [
+   {
+    "ja": "日本に来たばかりです。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ばかり: nothing but, just",
+    "category": "",
+    "explanation": "Noun + ばかり: nothing but; た-form + ばかり: have just done.",
+    "examples": [
+     "I've just come to Japan."
+    ]
+   },
+   "vi": {
+    "title": "〜ばかり: toàn, vừa mới",
+    "category": "",
+    "explanation": "Danh từ + ばかり: toàn là; thể た + ばかり: vừa mới.",
+    "examples": [
+     "Tôi vừa mới đến Nhật."
+    ]
+   }
+  }
+ },
+ {
+  "id": "noni",
+  "level": 3,
+  "structure": "Plain form + のに",
+  "examples": [
+   {
+    "ja": "たくさん勉強したのに、試験に落ちました。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜のに: although",
+    "category": "",
+    "explanation": "Plain form + のに: although, with surprise or regret.",
+    "examples": [
+     "I failed the exam even though I studied a lot."
+    ]
+   },
+   "vi": {
+    "title": "〜のに: vậy mà",
+    "category": "",
+    "explanation": "Thể thường + のに: vậy mà (ngạc nhiên, tiếc nuối).",
+    "examples": [
+     "Đã học nhiều vậy mà vẫn trượt."
+    ]
+   }
+  }
+ },
+ {
+  "id": "zuni",
+  "level": 3,
+  "structure": "Verb (ない-stem) + ずに",
+  "examples": [
+   {
+    "ja": "朝ご飯を食べずに出かけました。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ずに: without",
+    "category": "",
+    "explanation": "ない-stem + ずに: without doing.",
+    "examples": [
+     "I left without eating breakfast."
+    ]
+   },
+   "vi": {
+    "title": "〜ずに: mà không",
+    "category": "",
+    "explanation": "Gốc ない + ずに: mà không làm.",
+    "examples": [
+     "Tôi ra ngoài mà không ăn sáng."
+    ]
+   }
+  }
+ },
+ {
+  "id": "mama",
+  "level": 3,
+  "structure": "Verb (た) / Noun の + まま",
+  "examples": [
+   {
+    "ja": "電気をつけたまま寝てしまった。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜まま: as it is",
+    "category": "",
+    "explanation": "た-form or noun + の + まま: leaving things as they are.",
+    "examples": [
+     "I fell asleep with the light on."
+    ]
+   },
+   "vi": {
+    "title": "〜まま: để nguyên",
+    "category": "",
+    "explanation": "Thể た hoặc danh từ + の + まま: giữ nguyên trạng thái.",
+    "examples": [
+     "Tôi ngủ quên mà vẫn bật đèn."
+    ]
+   }
+  }
+ },
+ {
+  "id": "ni-tsuite",
+  "level": 3,
+  "structure": "Noun + について",
+  "examples": [
+   {
+    "ja": "日本の文化について話します。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜について: about",
+    "category": "",
+    "explanation": "Noun + について: about, concerning.",
+    "examples": [
+     "I'll talk about Japanese culture."
+    ]
+   },
+   "vi": {
+    "title": "〜について: về",
+    "category": "",
+    "explanation": "Danh từ + について: về.",
+    "examples": [
+     "Tôi sẽ nói về văn hóa Nhật."
+    ]
+   }
+  }
+ },
+ {
+  "id": "ni-yotte",
+  "level": 3,
+  "structure": "Noun + によって",
+  "examples": [
+   {
+    "ja": "人によって考え方が違います。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜によって: by, depending on",
+    "category": "",
+    "explanation": "Noun + によって: by (an agent or means), or depending on.",
+    "examples": [
+     "Ways of thinking differ from person to person."
+    ]
+   },
+   "vi": {
+    "title": "〜によって: bởi, tùy theo",
+    "category": "",
+    "explanation": "Danh từ + によって: bởi, bằng, hoặc tùy theo.",
+    "examples": [
+     "Cách nghĩ khác nhau tùy người."
+    ]
+   }
+  }
+ },
+ {
+  "id": "okage",
+  "level": 3,
+  "structure": "Noun の / Plain form + おかげで",
+  "examples": [
+   {
+    "ja": "先生のおかげで合格しました。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜おかげで: thanks to",
+    "category": "",
+    "explanation": "Plain form or noun + の + おかげで: thanks to.",
+    "examples": [
+     "I passed thanks to my teacher."
+    ]
+   },
+   "vi": {
+    "title": "〜おかげで: nhờ",
+    "category": "",
+    "explanation": "Thể thường hoặc danh từ + の + おかげで: nhờ có.",
+    "examples": [
+     "Nhờ thầy mà tôi đã đỗ."
+    ]
+   }
+  }
+ },
+ {
+  "id": "sei",
+  "level": 3,
+  "structure": "Noun の / Plain form + せいで",
+  "examples": [
+   {
+    "ja": "雨のせいで試合が中止になった。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜せいで: because of (blame)",
+    "category": "",
+    "explanation": "Plain form or noun + の + せいで: because of, laying the blame.",
+    "examples": [
+     "The game was called off because of the rain."
+    ]
+   },
+   "vi": {
+    "title": "〜せいで: tại vì",
+    "category": "",
+    "explanation": "Thể thường hoặc danh từ + の + せいで: tại vì (đổ lỗi).",
+    "examples": [
+     "Tại mưa nên trận đấu bị hủy."
+    ]
+   }
+  }
+ },
+ {
+  "id": "tokoro",
+  "level": 3,
+  "structure": "Verb + ところだ",
+  "examples": [
+   {
+    "ja": "今から出かけるところです。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "〜ところ: just about to, just did",
+    "category": "",
+    "explanation": "Dictionary form + ところ: about to; ている + ところ: in the middle of; た + ところ: just did.",
+    "examples": [
+     "I'm just about to go out."
+    ]
+   },
+   "vi": {
+    "title": "〜ところ: sắp, đang, vừa",
+    "category": "",
+    "explanation": "Thể từ điển + ところ: sắp; ている + ところ: đang; た + ところ: vừa.",
+    "examples": [
+     "Tôi sắp ra ngoài."
+    ]
+   }
+  }
+ },
+ {
+  "id": "keigo-sonkei",
+  "level": 3,
+  "structure": "お + Verb (ます-stem) + になる",
+  "examples": [
+   {
+    "ja": "先生は何時にいらっしゃいますか。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "Respectful language (尊敬語)",
+    "category": "",
+    "explanation": "Respectful verbs raise the person you talk about: いらっしゃる, おっしゃる, 召し上がる, お〜になる.",
+    "examples": [
+     "What time will the teacher come?"
+    ]
+   },
+   "vi": {
+    "title": "Tôn kính ngữ (尊敬語)",
+    "category": "",
+    "explanation": "Động từ tôn kính nâng người được nói đến: いらっしゃる, おっしゃる, 召し上がる, お〜になる.",
+    "examples": [
+     "Mấy giờ thầy đến ạ?"
+    ]
+   }
+  }
+ },
+ {
+  "id": "keigo-kenjou",
+  "level": 3,
+  "structure": "お + Verb (ます-stem) + する",
+  "examples": [
+   {
+    "ja": "明日、そちらに伺います。"
+   }
+  ],
+  "text": {
+   "en": {
+    "title": "Humble language (謙譲語)",
+    "category": "",
+    "explanation": "Humble verbs lower yourself: 参ります, 申します, いたします, お〜します.",
+    "examples": [
+     "I will visit you tomorrow."
+    ]
+   },
+   "vi": {
+    "title": "Khiêm nhường ngữ (謙譲語)",
+    "category": "",
+    "explanation": "Động từ khiêm nhường hạ mình xuống: 参ります, 申します, いたします, お〜します.",
+    "examples": [
+     "Ngày mai tôi xin phép đến chỗ anh."
+    ]
+   }
+  }
+ }
+]

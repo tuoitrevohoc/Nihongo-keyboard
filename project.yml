@@ -1,0 +1,120 @@
+name: Nihongo
+options:
+  bundleIdPrefix: com.banhtieu
+  deploymentTarget:
+    iOS: "16.0"
+fileGroups:
+  - StoreKit
+settings:
+  base:
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: 1
+    DEVELOPMENT_TEAM: 264RB56734
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: 5.0
+    # Shared/Localizable.xcstrings is keyed by the English passed to Loc() and
+    # GlossLanguage.text(), which the compiler cannot see: don't let it add keys.
+    SWIFT_EMIT_LOC_STRINGS: NO
+    TARGETED_DEVICE_FAMILY: "1,2"
+schemes:
+  Nihongo:
+    build:
+      targets:
+        Nihongo: all
+    run:
+      config: Debug
+      # Lets Xcode runs buy the test products; see StoreKit/Nihongo.storekit.
+      storeKitConfiguration: StoreKit/Nihongo.storekit
+    test:
+      config: Debug
+      targets: [NihongoTests]
+targets:
+  Nihongo:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+      # Shown in About.
+      - path: licenses/LICENSE.jmdict
+        buildPhase: resources
+      - path: licenses/LICENSE.mozc
+        buildPhase: resources
+      - path: licenses/LICENSE.kanjivg
+        buildPhase: resources
+      - path: licenses/LICENSE.tatoeba
+        buildPhase: resources
+      # JLPT grammar points for the Grammar tab (tools/make_grammar.py).
+      - path: data/jlpt/jlpt-grammar.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.banhtieu.nihongo
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/Nihongo.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - target: NihongoKeyboard
+      - sdk: libsqlite3.tbd
+  NihongoKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Keyboard
+        excludes: [Info.plist, "*.entitlements"]
+      - Shared
+      - path: data/handwriting.bin
+        buildPhase: resources
+      - path: data/grammar.json
+        buildPhase: resources
+      - path: Generated/Nihongo.sqlite
+        buildPhase: resources
+        optional: true
+      - path: Generated/connection.bin
+        buildPhase: resources
+        optional: true
+    preBuildScripts:
+      - name: Build dictionary
+        script: |
+          python3 "$PROJECT_DIR/scripts/build-db.py" "$PROJECT_DIR/Generated/Nihongo.sqlite" --if-stale
+        inputFiles:
+          - $(PROJECT_DIR)/data/meanings/en.tsv
+          - $(PROJECT_DIR)/data/meanings/de.tsv
+          - $(PROJECT_DIR)/data/meanings/es.tsv
+          - $(PROJECT_DIR)/data/meanings/fr.tsv
+          - $(PROJECT_DIR)/data/meanings/ru.tsv
+          - $(PROJECT_DIR)/data/examples.tsv
+          - $(PROJECT_DIR)/data/jlpt/words.tsv
+          - $(PROJECT_DIR)/data/accents.tsv
+          - $(PROJECT_DIR)/data/kanji.tsv
+          - $(PROJECT_DIR)/data/bigrams.tsv
+          - $(PROJECT_DIR)/scripts/build-db.py
+          - $(PROJECT_DIR)/vendor/mozc/src/data/dictionary_oss/id.def
+          - $(PROJECT_DIR)/vendor/mozc/src/data/dictionary_oss/connection_single_column.txt
+        outputFiles:
+          - $(PROJECT_DIR)/Generated/Nihongo.sqlite
+          - $(PROJECT_DIR)/Generated/connection.bin
+        basedOnDependencyAnalysis: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.banhtieu.nihongo.keyboard
+        INFOPLIST_FILE: Keyboard/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Keyboard/NihongoKeyboard.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    dependencies:
+      - sdk: libsqlite3.tbd
+  NihongoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+      - path: StoreKit/Nihongo.storekit
+        buildPhase: resources
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.banhtieu.nihongo.tests
+    dependencies:
+      - target: Nihongo

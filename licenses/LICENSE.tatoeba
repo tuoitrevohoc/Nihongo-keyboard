@@ -1,0 +1,11 @@
+Tanaka Corpus / Tatoeba
+
+Example sentences and their English translations come from the Tanaka Corpus, compiled
+by Professor Yasuhito Tanaka and now maintained in the Tatoeba Project
+(https://tatoeba.org), distributed with JMdict's examples file.
+
+Licensed under Creative Commons Attribution 2.0 France (CC BY 2.0 FR):
+https://creativecommons.org/licenses/by/2.0/fr/
+
+The keyboard's word-pair table (data/bigrams.tsv) holds counts derived from these
+sentences, not the sentences themselves.
