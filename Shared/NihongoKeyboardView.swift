@@ -1721,17 +1721,28 @@ final class NihongoKeyboardView: UIView {
         if panel == .analysis {
             if case .idle = tone, NaturalPhrasing.isAvailable { startToneCheck(); return }
             if case .idle = natural, NaturalPhrasing.isAvailable { suggestNatural(); return }
-            studyPanel.show([sentenceLine(sentence), statusCard()] + slipCards() + issueCards() + modelCheckCards()
-                + (NaturalPhrasing.hasAppleIntelligence ? [toneCard()] : []) + naturalCards() + [explanationCard()]
-                + translateHintCards())
+            // Built step by step: as one expression it takes the type checker too long.
+            var cards: [UIView] = [sentenceLine(sentence), statusCard()]
+            cards += slipCards()
+            cards += issueCards()
+            cards += modelCheckCards()
+            if NaturalPhrasing.hasAppleIntelligence { cards.append(toneCard()) }
+            cards += naturalCards()
+            cards.append(explanationCard())
+            cards += translateHintCards()
+            studyPanel.show(cards)
         } else {
             let points = grammarFindings.filter { $0.kind == .pattern }.map(patternCard)
             let lang = glossLanguage
             let empty = hintCard(lang.text("Câu này chưa khớp điểm ngữ pháp nào trong danh sách.", "This sentence matches none of the listed grammar points."))
             // The rules' explanations before the model's suggestion, which is often wrong.
-            studyPanel.show([sentenceLine(sentence), statusCard()] + slipCards() + issueCards()
-                + [sentenceLine(lang.text("Giải thích ngữ pháp", "Grammar explained"))] + (points.isEmpty ? [empty] : points)
-                + modelCheckCards())
+            var cards: [UIView] = [sentenceLine(sentence), statusCard()]
+            cards += slipCards()
+            cards += issueCards()
+            cards.append(sentenceLine(lang.text("Giải thích ngữ pháp", "Grammar explained")))
+            cards += points.isEmpty ? [empty] : points
+            cards += modelCheckCards()
+            studyPanel.show(cards)
         }
     }
 

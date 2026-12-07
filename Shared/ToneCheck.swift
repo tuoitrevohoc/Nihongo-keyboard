@@ -126,7 +126,7 @@ enum ToneCheck {
             do {
                 let response = try await session.respond(to: prompt(sentence, audience, language),
                                                          generating: ToneVerdict.self,
-                                                         options: GenerationOptions(samplingMode: .greedy))
+                                                         options: GenerationOptions(sampling: .greedy))
                 let answer = response.content
                 return .success(verdict(sentence: sentence, language: language, level: answer.tone.level,
                                         suits: answer.suitsReader, explanation: answer.explanation,
