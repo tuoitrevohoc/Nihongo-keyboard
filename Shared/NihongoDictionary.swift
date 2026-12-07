@@ -152,6 +152,9 @@ final class NihongoDictionary {
         var words: [String]
         /// The kana it stands for.
         var reading: String
+        /// An emoji or English word on the bar: written in place of all that was
+        /// typed, pending letters included, and not learned.
+        var replacesAll = false
     }
 
     private struct Path {
