@@ -23,6 +23,14 @@ enum ReadingStyle: String, CaseIterable, Identifiable {
     }
 }
 
+/// How Japanese is typed: romaji on QWERTY, or kana on the 12-key flick pad
+/// (tap for the key's kana, flick left, up, right or down for the others).
+enum KanaLayout: String, CaseIterable, Identifiable {
+    case romaji, flick
+
+    var id: String { rawValue }
+}
+
 /// The keyboard's own options, set on the app's "Customize the keyboard" screen.
 /// Like the meaning language, they go through the app group and the shared
 /// keychain: the keyboard reads them each time it comes up (`reloadSettings`).
@@ -71,6 +79,12 @@ enum KeyboardSettings {
     static var readingStyle: ReadingStyle {
         get { read("readingStyle").flatMap(ReadingStyle.init(rawValue:)) ?? .kana }
         set { store(newValue.rawValue, "readingStyle") }
+    }
+
+    /// Romaji on QWERTY unless the person picks the flick pad.
+    static var kanaLayout: KanaLayout {
+        get { read("kanaLayout").flatMap(KanaLayout.init(rawValue:)) ?? .romaji }
+        set { store(newValue.rawValue, "kanaLayout") }
     }
 
     /// Whether this iPhone can translate inside a keyboard: Apple Translation

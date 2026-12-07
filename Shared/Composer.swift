@@ -51,6 +51,30 @@ final class Composer {
         refresh()
     }
 
+    /// Kana typed straight from the flick keys. The composition stays romaji
+    /// underneath (letters that spell the kana back), so conversion, backspace and
+    /// left-behind romaji work the same for both layouts. Letters still pending
+    /// from QWERTY are dropped.
+    func type(kana: String) {
+        if raw.count >= 128 { commit() }
+        spell(reading + kana)
+    }
+
+    /// The last kana of the composition, for the ゛゜小 key.
+    var lastKana: Character? { isComposing ? reading.last : nil }
+
+    /// Swaps the last kana (か → が, つ → っ): the ゛゜小 key.
+    func replaceLastKana(with kana: String) {
+        guard isComposing else { return }
+        spell(String(reading.dropLast()) + kana)
+    }
+
+    private func spell(_ kana: String) {
+        raw = Romaji.romaji(kana, typing: true)
+        lastKey = Date()
+        refresh()
+    }
+
     func backspace() {
         guard !raw.isEmpty else {
             output?.deleteBackward()

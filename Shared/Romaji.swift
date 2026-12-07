@@ -206,13 +206,20 @@ enum Romaji {
     /// `typing`, letters that convert back to the same kana (ん as n').
     static func romaji(_ kana: String, typing: Bool = false) -> String {
         let text = Array(hiragana(kana))
+        // Hints read ぢ and づ as ji and zu; typing needs di and du to get them back.
+        func spell(_ i: Int) -> (String, Int) {
+            if typing, text[i] == "ぢ" || text[i] == "づ", i + 1 >= text.count || !"ゃゅょ".contains(text[i + 1]) {
+                return (text[i] == "ぢ" ? "di" : "du", 1)
+            }
+            return piece(text, i)
+        }
         var out = ""
         var i = 0
         while i < text.count {
             let c = text[i]
             if c == "っ", i + 1 < text.count {
-                let next = piece(text, i + 1).0
-                if let first = next.first, !vowels.contains(first), first != "n" {
+                let next = spell(i + 1).0
+                if let first = next.first, first.isLetter, !vowels.contains(first), first != "n" {
                     out += next.hasPrefix("ch") ? "t" : String(first)
                     i += 1
                     continue
@@ -228,7 +235,7 @@ enum Romaji {
                 i += 1
                 continue
             }
-            let (romaji, length) = piece(text, i)
+            let (romaji, length) = spell(i)
             out += romaji.isEmpty ? String(c) : romaji
             i += max(length, 1)
         }

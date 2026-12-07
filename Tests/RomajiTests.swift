@@ -38,4 +38,28 @@ final class RomajiTests: XCTestCase {
         composer.type("n")
         XCTAssertEqual(composer.reading, "きん")
     }
+
+    func testFlickKanaRoundTrip() {
+        // Every kana the flick pad and its ゛゜小 key can make, alone and after ん and っ.
+        let kana = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんー"
+            + "ぁぃぅぇぉがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽゃゅょっゎゔ"
+        for c in kana.map(String.init) {
+            for text in [c, "ん" + c, "っ" + c, c + "あ", "か" + c + "ん"] {
+                XCTAssertEqual(Romaji.kana(Romaji.romaji(text, typing: true)), text, text)
+            }
+        }
+    }
+
+    func testComposerTakesFlickedKana() {
+        let composer = Composer()
+        for kana in ["は", "な", "ち"] { composer.type(kana: kana) }
+        XCTAssertEqual(composer.preedit, "はなち")
+        composer.replaceLastKana(with: "ぢ")
+        XCTAssertEqual(composer.reading, "はなぢ")
+        composer.type(kana: "ん")
+        XCTAssertEqual(composer.reading, "はなぢん")
+        composer.backspace()
+        XCTAssertEqual(composer.reading, "はなぢ")
+        XCTAssertEqual(composer.lastKana, "ぢ")
+    }
 }

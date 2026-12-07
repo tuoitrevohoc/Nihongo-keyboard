@@ -40,12 +40,19 @@ enum Theme {
 ///   when there are any. While typing, a card takes their place with the sentence
 ///   (its last word in bold), its translation or meaning, and the candidates.
 ///   A "more" button swaps the keys for a list of every candidate and its meaning;
-/// - the keys (romaji on QWERTY, turned into kana as you type), or a tool.
+/// - the keys (romaji on QWERTY, turned into kana as you type, or the kana flick
+///   pad), or a tool.
 /// Key layout and touch handling follow the Zhong keyboard's (and KeyIn's).
 final class NihongoKeyboardView: UIView {
     enum Key: Equatable {
         case character(String)
         case shift, backspace, layer, letters, globe, space, enter, script
+        /// A flick key: its kana for a tap, then left, up, right and down ("" for none).
+        case flick([String])
+        /// ゛゜小: cycles the last kana through its voiced and small forms.
+        case modifier
+        /// Moves the cursor one character back or forward.
+        case cursor(Int)
     }
 
     enum Panel: Equatable {
@@ -172,11 +179,17 @@ final class NihongoKeyboardView: UIView {
     private var keyHaptics = KeyboardSettings.keyHaptics
     private var japaneseMarks = KeyboardSettings.japanesePunctuation
     private var readingStyle = KeyboardSettings.readingStyle
+    /// The Japanese keys in use: the app's choice when the keyboard comes up, then
+    /// whatever the script key cycled to (かな → Romaji → ABC → かな).
+    private var kanaLayout = KeyboardSettings.kanaLayout
+    /// The app's choice as last read, so only a change there resets `kanaLayout`.
+    private var chosenLayout = KeyboardSettings.kanaLayout
     /// Japanese-mode punctuation: Japanese marks (、。) unless the person prefers Western ones.
     private var fullWidth: Bool { japanese && japaneseMarks }
     private var repeatTimer: Timer?
     private var didRepeat = false
     private let bubble = UILabel()
+    private let flickGuide = FlickGuide()
     private let feedback = UIImpactFeedbackGenerator(style: .light)
     /// The light tap on each key, unless turned off in the app.
     private var haptics: UIImpactFeedbackGenerator? { keyHaptics ? feedback : nil }
@@ -317,6 +330,8 @@ final class NihongoKeyboardView: UIView {
         bubble.layer.masksToBounds = true
         bubble.isHidden = true
         addSubview(bubble)
+        flickGuide.isHidden = true
+        addSubview(flickGuide)
         composer.onChange = { [weak self] in self?.updateBar() }
         rebuild()
         updateBar()
@@ -372,8 +387,13 @@ final class NihongoKeyboardView: UIView {
             readingStyle = KeyboardSettings.readingStyle
             updateBar()
         }
-        if KeyboardSettings.japanesePunctuation != japaneseMarks {
+        if KeyboardSettings.japanesePunctuation != japaneseMarks || KeyboardSettings.kanaLayout != chosenLayout {
             japaneseMarks = KeyboardSettings.japanesePunctuation
+            if KeyboardSettings.kanaLayout != chosenLayout {
+                chosenLayout = KeyboardSettings.kanaLayout
+                kanaLayout = chosenLayout
+                japanese = true
+            }
             rebuild()
         }
         let language = GlossLanguage.current
@@ -436,7 +456,62 @@ final class NihongoKeyboardView: UIView {
 
     // MARK: Keys
 
-    private var rows: [[Key]] { metrics.pad ? padRows : phoneRows }
+    private var rows: [[Key]] {
+        if usesKana { return metrics.pad ? gojuonRows : flickRows }
+        return metrics.pad ? padRows : phoneRows
+    }
+
+    /// Kana keys when typing Japanese letters: the flick pad on iPhone-sized
+    /// keyboards, the 50-sound table on iPad, as Apple's Kana keyboard does.
+    private var usesKana: Bool { kanaLayout == .flick && japanese && page == .letters }
+
+    /// Apple's iPad Kana keyboard: the 50-sound table read right to left (あ column
+    /// on the right, わ on the left), a column of marks before it, then delete,
+    /// ゛゜小 and return; numbers, ABC, space and the cursor keys below.
+    private var gojuonRows: [[Key]] {
+        let marks = fullWidth ? ["、", "。", "？", "！", "・"] : [",", ".", "?", "!", "・"]
+        let parens = fullWidth ? ["（", "）"] : ["(", ")"]
+        let columns: [[String]] = [
+            marks, ["わ", "を", "ん", "ー", "〜"], ["ら", "り", "る", "れ", "ろ"],
+            ["や", parens[0], "ゆ", parens[1], "よ"],
+            ["ま", "み", "む", "め", "も"], ["は", "ひ", "ふ", "へ", "ほ"], ["な", "に", "ぬ", "ね", "の"],
+            ["た", "ち", "つ", "て", "と"], ["さ", "し", "す", "せ", "そ"], ["か", "き", "く", "け", "こ"],
+            ["あ", "い", "う", "え", "お"],
+        ]
+        let side: [Key] = [.backspace, .modifier, .enter]
+        var rows: [[Key]] = (0..<5).map { r in
+            columns.map { Key.flick([$0[r]]) } + (r < side.count ? [side[r]] : [])
+        }
+        rows.append([.layer] + (showsGlobe ? [.globe] : []) + [.script, .space, .cursor(-1), .cursor(1)])
+        return rows
+    }
+
+    /// Apple's 12-key arrangement: the kana rows in the middle three columns, the
+    /// cursor, numbers and ABC on the left, delete, space and return on the right
+    /// (return two rows tall). Each flick key: tap, then left, up, right, down.
+    private var flickRows: [[Key]] {
+        func flick(_ kana: String) -> Key { .flick(kana.map(String.init)) }
+        let parens = fullWidth ? ["（", "）"] : ["(", ")"]
+        let marks = fullWidth ? ["、", "。", "？", "！", ""] : [",", ".", "?", "!", ""]
+        return [
+            [.cursor(-1), flick("あいうえお"), flick("かきくけこ"), flick("さしすせそ"), .backspace],
+            [.layer, flick("たちつてと"), flick("なにぬねの"), flick("はひふへほ"), .space],
+            [.script, flick("まみむめも"), .flick(["や", parens[0], "ゆ", parens[1], "よ"]), flick("らりるれろ"), .enter],
+            [showsGlobe ? .globe : .cursor(1), .modifier, .flick(["わ", "を", "ん", "ー", ""]), .flick(marks)],
+        ]
+    }
+
+    /// What ゛゜小 turns each kana into, in turn: か → が → か, は → ば → ぱ → は, つ → っ → づ → つ.
+    static let kanaVariants: [Character: Character] = {
+        var next: [Character: Character] = [:]
+        let cycles = ["かが", "きぎ", "くぐ", "けげ", "こご", "さざ", "しじ", "すず", "せぜ", "そぞ",
+                      "ただ", "ちぢ", "つっづ", "てで", "とど", "はばぱ", "ひびぴ", "ふぶぷ", "へべぺ", "ほぼぽ",
+                      "あぁ", "いぃ", "うぅゔ", "えぇ", "おぉ", "やゃ", "ゆゅ", "よょ", "わゎ"]
+        for cycle in cycles.map(Array.init) {
+            for (i, kana) in cycle.enumerated() { next[kana] = cycle[(i + 1) % cycle.count] }
+        }
+        return next
+    }()
 
     /// The iPad mini's arrangement, used on every iPad: delete and return at the
     /// ends of the top rows, a shift on each side, comma and period beside them.
@@ -518,6 +593,13 @@ final class NihongoKeyboardView: UIView {
         var textColor = UIColor.label
         cap.apply(metrics)
         switch key {
+        case .flick(let options):
+            color = Theme.key
+            cap.setFlick(options)
+        case .modifier:
+            cap.setText("小 ゛゜", size: 15)
+        case .cursor(let step):
+            cap.setSymbol(step < 0 ? "arrow.left" : "arrow.right")
         case .character(let text):
             color = Theme.key
             let letter = text.count == 1 && text.first!.isLetter && text.first!.isASCII
@@ -530,7 +612,10 @@ final class NihongoKeyboardView: UIView {
         case .letters: cap.setText(japanese ? "あいう" : "ABC", size: japanese ? 14 : 16)
         case .globe: cap.setSymbol("globe")
         case .script:
-            cap.setText(japanese ? "あ" : "EN", size: japanese ? 17 : 14)
+            // The mode a tap goes to next.
+            if !japanese { cap.setText("かな", size: 16) }
+            else if kanaLayout == .flick { cap.setText("Romaji", size: 13) }
+            else { cap.setText("ABC", size: 15) }
         case .space:
             color = Theme.key
             textColor = .tertiaryLabel
@@ -611,6 +696,8 @@ final class NihongoKeyboardView: UIView {
         }
 
         defer { layoutGlobeButton() }
+        if usesKana, metrics.pad { layoutGojuonKeys(width: w); return }
+        if usesKana { layoutFlickKeys(width: w); return }
         if metrics.pad { layoutPadKeys(width: w); return }
         let gap = metrics.keyGap, side = metrics.side
         let unit = (w - side * 2) / 10
@@ -681,6 +768,64 @@ final class NihongoKeyboardView: UIView {
         }
     }
 
+    /// Four rows of five: narrower side columns, return two rows tall.
+    private func layoutFlickKeys(width w: CGFloat) {
+        let m = metrics, gap = m.keyGap, inner = w - m.side * 2
+        let sideColumn = inner * 0.18, middle = (inner - sideColumn * 2) / 3
+        let columns = [sideColumn, middle, middle, middle, sideColumn]
+        var index = 0
+        for (r, row) in rows.enumerated() {
+            var x = m.side
+            for (column, key) in row.enumerated() {
+                guard index < keyViews.count, column < columns.count else { return }
+                var height = m.keyHeight
+                if key == .enter { height += m.rowPitch }
+                keyViews[index].view.frame = CGRect(x: x + gap / 2, y: CGFloat(r) * m.rowPitch + m.top,
+                                                    width: columns[column] - gap, height: height)
+                x += columns[column]; index += 1
+            }
+        }
+    }
+
+    /// Five rows of kana and a bottom row in the height of the four QWERTY rows,
+    /// so the keyboard keeps its size; return covers the last three kana rows.
+    private func layoutGojuonKeys(width w: CGFloat) {
+        let m = metrics, gap = m.keyGap, inner = w - m.side * 2
+        let rowGap = m.rowGap * 0.6
+        let height = (m.keysHeight - m.top - m.bottom - rowGap * 5) / 6
+        let pitch = height + rowGap
+        let unit = (inner - gap * 11) / 12.4
+        var index = 0
+        for (r, row) in rows.enumerated() {
+            let y = m.top + CGFloat(r) * pitch
+            var widths: [CGFloat]
+            if r < 5 {
+                widths = row.map { key in
+                    if case .flick = key { return unit }
+                    return unit * 1.4
+                }
+            } else {
+                widths = row.map { key in
+                    switch key {
+                    case .cursor: return unit
+                    case .space: return 0
+                    default: return unit * 1.4
+                    }
+                }
+                if let space = row.firstIndex(of: .space) {
+                    widths[space] = inner - widths.reduce(0, +) - gap * CGFloat(row.count - 1)
+                }
+            }
+            var x = m.side
+            for (key, keyWidth) in zip(row, widths) {
+                guard index < keyViews.count else { return }
+                let tall = key == .enter ? pitch * 2 : 0
+                keyViews[index].view.frame = CGRect(x: x, y: y, width: keyWidth, height: height + tall)
+                x += keyWidth + gap; index += 1
+            }
+        }
+    }
+
     private func layoutMeaningLine() {
         let inset: CGFloat = 12
         let width = meaningLine.bounds.width - inset * 2
@@ -716,6 +861,7 @@ final class NihongoKeyboardView: UIView {
         switch key {
         case .shift, .backspace: return unit * 1.5
         case .layer, .letters, .globe, .script: return unit * 1.25
+        case .flick, .modifier, .cursor: return unit
         case .enter: return unit * 1.75
         case .space:
             let others = row.filter { $0 != .space }.map { width(of: $0, in: row, unit: unit) }.reduce(0, +)
@@ -741,7 +887,16 @@ final class NihongoKeyboardView: UIView {
         return super.hitTest(point, with: event)
     }
 
-    private var active: [(touch: UITouch, key: Key, view: KeyCap)] = []
+    private struct Press {
+        var touch: UITouch
+        var key: Key
+        var view: KeyCap
+        var start: CGPoint
+        /// For flick keys: 0 for a tap, then 1 left, 2 up, 3 right, 4 down.
+        var direction = 0
+    }
+
+    private var active: [Press] = []
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard panelView == nil else { return }
@@ -752,14 +907,34 @@ final class NihongoKeyboardView: UIView {
             point.y = max(point.y, 0)
             guard let target = keyAt(point), target.key != .globe else { continue }
             target.view.isPressed = true
-            active.append((touch, target.key, target.view))
+            active.append(Press(touch: touch, key: target.key, view: target.view, start: touch.location(in: self)))
             UIDevice.current.playInputClick()
             haptics?.impactOccurred()
             haptics?.prepare()
             showBubble(for: target)
+            showFlickGuide(for: active[active.count - 1])
             if target.key == .backspace { startRepeating() }
         }
     }
+
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+        for i in active.indices where touches.contains(active[i].touch) {
+            guard case .flick(let options) = active[i].key else { continue }
+            let point = active[i].touch.location(in: self)
+            let dx = point.x - active[i].start.x, dy = point.y - active[i].start.y
+            var direction = 0
+            if (dx * dx + dy * dy).squareRoot() > Self.flickDistance {
+                direction = abs(dx) > abs(dy) ? (dx < 0 ? 1 : 3) : (dy < 0 ? 2 : 4)
+                if direction >= options.count || options[direction].isEmpty { direction = 0 }
+            }
+            guard direction != active[i].direction else { continue }
+            active[i].direction = direction
+            flickGuide.choose(direction)
+        }
+    }
+
+    /// How far a finger moves before a tap becomes a flick.
+    private static let flickDistance: CGFloat = 18
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         let ended = active.filter { touches.contains($0.touch) }
@@ -771,12 +946,37 @@ final class NihongoKeyboardView: UIView {
         touchesEnded(touches, with: event)
     }
 
-    private func release(_ entry: (touch: UITouch, key: Key, view: KeyCap)) {
+    private func release(_ entry: Press) {
         entry.view.isPressed = false
         bubble.isHidden = true
+        flickGuide.isHidden = true
         stopRepeating()
         if entry.key == .backspace, didRepeat { return }
+        if case .flick(let options) = entry.key {
+            typeFlick(options[entry.direction])
+            return
+        }
         press(entry.key)
+    }
+
+    /// Shows the key's kana in a cross around it, the chosen one highlighted.
+    private func showFlickGuide(for entry: Press) {
+        guard case .flick(let options) = entry.key, options.count > 1 else { return }
+        let frame = keyArea.convert(entry.view.frame, to: self)
+        flickGuide.show(options, around: frame, metrics: metrics, in: bounds)
+        bringSubviewToFront(flickGuide)
+    }
+
+    /// A kana goes to the word being typed; the pad's marks work like punctuation keys.
+    private func typeFlick(_ text: String) {
+        guard !text.isEmpty else { return }
+        if translating { setTranslating(false) }
+        if japanese, text == "ー" || text.first?.isHiragana == true {
+            resumeLeftRomaji(forget: true)
+            composer.type(kana: text)
+        } else {
+            press(.character(text))
+        }
     }
 
     private var globeCap: KeyCap? { keyViews.first { $0.key == .globe }?.view }
@@ -802,7 +1002,7 @@ final class NihongoKeyboardView: UIView {
     }
 
     private func showBubble(for target: (key: Key, view: KeyCap)) {
-        guard case .character(let text) = target.key else { bubble.isHidden = true; return }
+        guard case .character(let text) = target.key, !usesKana else { bubble.isHidden = true; return }
         let frame = keyArea.convert(target.view.frame, to: self)
         let height = frame.height * 1.15
         bubble.text = text
@@ -823,7 +1023,7 @@ final class NihongoKeyboardView: UIView {
     }
 
     private func keyAt(_ landing: CGPoint) -> (key: Key, view: KeyCap)? {
-        let point = CGPoint(x: landing.x, y: aimedY(landing.y))
+        let point = usesKana && metrics.pad ? landing : CGPoint(x: landing.x, y: aimedY(landing.y))
         guard let plain = keyViews.min(by: { distance(point, $0.view.frame) < distance(point, $1.view.frame) }) else {
             return nil
         }
@@ -901,9 +1101,30 @@ final class NihongoKeyboardView: UIView {
             rebuild()
         case .globe:
             break
+        case .flick(let options):
+            typeFlick(options[0])
+        case .modifier:
+            if let last = composer.lastKana, let next = Self.kanaVariants[last] {
+                composer.replaceLastKana(with: String(next))
+            } else if !composer.isComposing, let last = host?.textBefore?.last, let next = Self.kanaVariants[last] {
+                output?.deleteBackward()
+                output?.insertText(String(next))
+            }
+        case .cursor(let step):
+            if composer.isComposing { composer.commit() }
+            host?.moveCursor(by: step)
+            updateBar()
         case .script:
+            // かな → Romaji → ABC → かな, from whichever the app chose.
             composer.commit()
-            japanese.toggle()
+            if !japanese {
+                japanese = true
+                kanaLayout = .flick
+            } else if kanaLayout == .flick {
+                kanaLayout = .romaji
+            } else {
+                japanese = false
+            }
             rebuild()
             updateBar()
         case .space:
@@ -2273,6 +2494,8 @@ final class KeyCap: UIView {
     private static let corner: CGFloat = 8.5
     private let label = UILabel()
     private let icon = UIImageView()
+    /// A flick key's other kana, small at its left, top, right and bottom edges.
+    private let hints = (0..<4).map { _ in UILabel() }
     var color: UIColor = Theme.key { didSet { updateColor() } }
     var textColor: UIColor = .label { didSet { label.textColor = textColor; icon.tintColor = textColor } }
     var isPressed = false { didSet { updateColor() } }
@@ -2286,9 +2509,26 @@ final class KeyCap: UIView {
         icon.contentMode = .center
         addSubview(label)
         addSubview(icon)
+        for hint in hints {
+            hint.font = .systemFont(ofSize: 9)
+            hint.textColor = .secondaryLabel
+            hint.textAlignment = .center
+            hint.isHidden = true
+            addSubview(hint)
+        }
     }
 
     required init?(coder: NSCoder) { fatalError() }
+
+    /// A flick key: its kana in the middle, the four flicks around it.
+    func setFlick(_ options: [String]) {
+        setText(options.first ?? "", size: 22 * textScale, scaled: false)
+        for (hint, text) in zip(hints, options.dropFirst()) {
+            hint.text = text
+            hint.isHidden = text.isEmpty
+        }
+        setNeedsLayout()
+    }
 
     /// Sizes from the keyboard's metrics: corner, text scale and symbol size.
     func apply(_ metrics: NihongoKeyboardView.Metrics) {
@@ -2306,12 +2546,14 @@ final class KeyCap: UIView {
         label.font = .systemFont(ofSize: size, weight: size >= 20 ? .regular : .medium)
         label.isHidden = false
         icon.isHidden = true
+        hints.forEach { $0.isHidden = true }
     }
 
     func setSymbol(_ name: String) {
         icon.image = UIImage(systemName: name, withConfiguration: UIImage.SymbolConfiguration(pointSize: symbolSize, weight: .regular))
         icon.isHidden = false
         label.isHidden = true
+        hints.forEach { $0.isHidden = true }
     }
 
     private func updateColor() {
@@ -2327,6 +2569,67 @@ final class KeyCap: UIView {
         super.layoutSubviews()
         label.frame = bounds
         icon.frame = bounds
+        let side: CGFloat = 14, inset: CGFloat = 2
+        hints[0].frame = CGRect(x: inset, y: (bounds.height - side) / 2, width: side, height: side)
+        hints[1].frame = CGRect(x: (bounds.width - side) / 2, y: inset - 1, width: side, height: side)
+        hints[2].frame = CGRect(x: bounds.width - side - inset, y: (bounds.height - side) / 2, width: side, height: side)
+        hints[3].frame = CGRect(x: (bounds.width - side) / 2, y: bounds.height - side - inset + 1, width: side, height: side)
+    }
+}
+
+/// The flick guide: while a flick key is held, its kana in a cross over the key,
+/// the one the finger points at highlighted, so the pad can be learned by watching.
+final class FlickGuide: UIView {
+    private let cells = (0..<5).map { _ in UILabel() }
+    private var options: [String] = []
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        isUserInteractionEnabled = false
+        for cell in cells {
+            cell.textAlignment = .center
+            cell.layer.cornerRadius = 9
+            cell.layer.cornerCurve = .continuous
+            cell.layer.masksToBounds = true
+            addSubview(cell)
+        }
+        layer.shadowColor = UIColor.black.cgColor
+        layer.shadowOpacity = 0.18
+        layer.shadowRadius = 6
+        layer.shadowOffset = CGSize(width: 0, height: 2)
+    }
+
+    required init?(coder: NSCoder) { fatalError() }
+
+    /// Lays the cross out around `key` (in the keyboard's coordinates), kept inside `limits`.
+    func show(_ options: [String], around key: CGRect, metrics: NihongoKeyboardView.Metrics, in limits: CGRect) {
+        self.options = options
+        let w = key.width, h = key.height
+        var area = CGRect(x: key.minX - w, y: key.minY - h, width: w * 3, height: h * 3)
+        area.origin.x = min(max(area.minX, limits.minX), limits.maxX - area.width)
+        area.origin.y = min(max(area.minY, limits.minY), limits.maxY - area.height)
+        frame = area
+        let center = CGPoint(x: key.midX - area.minX, y: key.midY - area.minY)
+        let offsets = [CGPoint.zero, CGPoint(x: -w, y: 0), CGPoint(x: 0, y: -h), CGPoint(x: w, y: 0), CGPoint(x: 0, y: h)]
+        for (i, cell) in cells.enumerated() {
+            let text = i < options.count ? options[i] : ""
+            cell.text = text
+            cell.isHidden = text.isEmpty
+            cell.font = .systemFont(ofSize: 24 * metrics.textScale)
+            cell.frame = CGRect(x: center.x + offsets[i].x - w / 2, y: center.y + offsets[i].y - h / 2, width: w, height: h)
+                .insetBy(dx: 1, dy: 1)
+        }
+        choose(0)
+        isHidden = false
+    }
+
+    /// Highlights the kana a flick in `direction` would type (0 is a tap).
+    func choose(_ direction: Int) {
+        for (i, cell) in cells.enumerated() {
+            let chosen = i == direction
+            cell.backgroundColor = chosen ? Theme.studyBlue : Theme.key
+            cell.textColor = chosen ? .white : .label
+        }
     }
 }
 
