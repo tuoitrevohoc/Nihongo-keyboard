@@ -10,6 +10,9 @@ struct OnboardingView: View {
     private enum Step: Int, CaseIterable { case welcome, add, access, language, tryIt }
 
     @EnvironmentObject private var keyboard: KeyboardStatus
+    /// Kept across launches: iOS quits the app when Full Access is switched in
+    /// Settings, and the person should come back to where they were.
+    @AppStorage("onboardingStep") private var savedStep = Step.welcome.rawValue
     @State private var step = Step.welcome
     @State private var forward = true
     @State private var language = GlossLanguage.setting
@@ -33,6 +36,7 @@ struct OnboardingView: View {
         }
         .frame(maxWidth: .infinity)
         .background(Brand.screen.ignoresSafeArea())
+        .onAppear { step = Step(rawValue: savedStep) ?? .welcome }
     }
 
     private var header: some View {
@@ -250,6 +254,7 @@ struct OnboardingView: View {
         typing = false
         forward = next.rawValue > step.rawValue
         withAnimation(.easeInOut(duration: 0.25)) { step = next }
+        savedStep = next.rawValue
     }
 
     private func stepTitle(_ title: String, _ detail: String) -> some View {

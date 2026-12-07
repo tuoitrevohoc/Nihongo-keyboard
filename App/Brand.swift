@@ -32,6 +32,7 @@ struct PrimaryButtonStyle: ButtonStyle {
             .font(.headline)
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity, minHeight: 52)
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .background(Brand.gradient, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
             .opacity(!isEnabled ? 0.45 : configuration.isPressed ? 0.8 : 1)
     }
@@ -42,7 +43,9 @@ struct SecondaryButtonStyle: ButtonStyle {
         configuration.label
             .font(.subheadline.weight(.medium))
             .foregroundStyle(.secondary)
-            .frame(maxWidth: .infinity, minHeight: 40)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            // The whole row is the button, not just the letters.
+            .contentShape(Rectangle())
             .opacity(configuration.isPressed ? 0.6 : 1)
     }
 }
