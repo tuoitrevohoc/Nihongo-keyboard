@@ -167,6 +167,9 @@ final class NihongoKeyboardView: UIView {
     private var shifted = false
     private var capsLock = false
     private var lastShiftTap = Date.distantPast
+    /// A word started with Shift or Caps Lock is written in plain letters, not
+    /// romaji, until a space or a mark ends it.
+    private var latinWord = false
     /// When space last put a space in the text, for "two spaces end the sentence".
     private var lastSpaceAt = Date.distantPast
     // The options from the app's "Customize the keyboard" screen, read when the keyboard comes up.
@@ -1071,15 +1074,23 @@ final class NihongoKeyboardView: UIView {
         switch key {
         case .character(let text):
             let isLetter = text.count == 1 && text.first.map { $0.isASCII && $0.isLetter } == true
-            if japanese, page == .letters, isLetter || (text == "'" && composer.isComposing) {
+            if japanese, page == .letters, isLetter, shifted || continuesLatinWord {
+                // Shift or Caps Lock: the Japanese being typed is written as shown,
+                // then the letter as it is (Hello, PDF), outside romaji.
+                endComposition()
+                output?.insertText(text)
+                latinWord = true
+                updateBar()
+            } else if japanese, page == .letters, isLetter || (text == "'" && composer.isComposing) {
                 if isLetter { resumeLeftRomaji(forget: true) }
                 composer.type(text.lowercased())
-            } else if japanese, text == "ー" {
+            } else if japanese, text == "ー", !latinWord {
                 // The long vowel mark belongs to the word being typed: ra-men → らーめん.
                 composer.type("-")
             } else {
                 // Punctuation ends the word with the first candidate as shown.
-                if composer.isComposing, !conversion.isEmpty { confirmComposition() } else { composer.commit() }
+                endComposition()
+                latinWord = false
                 output?.insertText(text)
                 updateBar()
             }
@@ -1117,6 +1128,7 @@ final class NihongoKeyboardView: UIView {
         case .script:
             // かな → Romaji → ABC → かな, from whichever the app chose.
             composer.commit()
+            latinWord = false
             if !japanese {
                 japanese = true
                 kanaLayout = .flick
@@ -1130,6 +1142,7 @@ final class NihongoKeyboardView: UIView {
         case .space:
             // Space picks the first candidate; outside a word it is a space, and a
             // second one right after a word ends the sentence.
+            latinWord = false
             if composer.isComposing {
                 confirmComposition()
             } else if let period = periodForDoubleSpace() {
@@ -1144,6 +1157,7 @@ final class NihongoKeyboardView: UIView {
             updateBar()
         case .enter:
             // Return keeps the kana as typed, as on Apple's Japanese keyboard.
+            latinWord = false
             if composer.isComposing { composer.commit() } else { output?.insertText("\n") }
             updateBar()
         }
@@ -1162,8 +1176,8 @@ final class NihongoKeyboardView: UIView {
     /// predictions, with the kana each stands for when it is known.
     private var currentWords: (words: [String], readings: [String?], highlightFirst: Bool, pick: (Int, String) -> Void) {
         if composer.isComposing {
-            let candidates = conversion
-            return (candidates.map(\.text), candidates.map(\.reading), true, { [weak self] i, _ in
+            let candidates = withEmoji(conversion)
+            return (candidates.map(\.text), candidates.map { $0.replacesAll ? nil : $0.reading }, true, { [weak self] i, _ in
                 guard let self, candidates.indices.contains(i) else { return }
                 self.choose(candidates[i])
                 self.updateBar()
@@ -1194,8 +1208,36 @@ final class NihongoKeyboardView: UIView {
             let reading = composer.reading
             candidateCache = reading.isEmpty ? [] : withSlip(dictionary.candidates(reading), raw: raw)
             if !reading.isEmpty { lookForSlip(raw) }
+            candidateCache = withEnglish(candidateCache, raw: raw)
         }
         return candidateCache
+    }
+
+    /// The candidates with the English word the letters spell (pdf → PDF, iphone → iPhone):
+    /// first when they are not romaji, else second, after the likeliest sentence.
+    private func withEnglish(_ candidates: [NihongoDictionary.Candidate], raw: String) -> [NihongoDictionary.Candidate] {
+        guard japanese, let word = EnglishWords.word(for: raw.filter(\.isLetter)),
+              !candidates.contains(where: { $0.text == word }) else { return candidates }
+        var result = candidates
+        let index = Romaji.isRomaji(raw) ? min(1, result.count) : 0
+        result.insert(.init(text: word, consumed: composer.reading.count, words: [], reading: composer.reading, replacesAll: true), at: index)
+        return result
+    }
+
+    /// The candidates with an emoji after the first common word that has one
+    /// (🐱 after 猫), written in place of all that was typed. Only words that
+    /// cover the whole reading count: 猫 alone, not 猫 at the start of 猫が好き.
+    private func withEmoji(_ candidates: [NihongoDictionary.Candidate]) -> [NihongoDictionary.Candidate] {
+        let reading = composer.reading
+        guard japanese,
+              let index = candidates.prefix(8).firstIndex(where: {
+                  !$0.replacesAll && $0.consumed >= reading.count && EmojiSuggestions.emoji(for: $0.text) != nil
+              }),
+              let emoji = EmojiSuggestions.emoji(for: candidates[index].text),
+              !candidates.contains(where: { $0.text == emoji }) else { return candidates }
+        var result = candidates
+        result.insert(.init(text: emoji, consumed: reading.count, words: [], reading: reading, replacesAll: true), at: index + 1)
+        return result
     }
 
     /// A one-key slip in the romaji being typed (gakysei for gakusei), found in
@@ -1255,6 +1297,12 @@ final class NihongoKeyboardView: UIView {
     private func choose(_ candidate: NihongoDictionary.Candidate) {
         let raw = composer.raw
         guard !raw.isEmpty else { return }
+        if candidate.replacesAll {
+            pickedBefore = nil
+            composer.finish(with: candidate.text, rest: "")
+            KeyboardUsage.record(candidate.text)
+            return
+        }
         learn(candidate, raw: raw)
         let reading = composer.reading
         let rest: String
@@ -1286,6 +1334,21 @@ final class NihongoKeyboardView: UIView {
     /// Space: the first candidate as shown.
     private func confirmComposition() {
         if let first = conversion.first { choose(first) } else { composer.commit() }
+    }
+
+    /// Ends the word being typed, if any, with the first candidate as shown.
+    private func endComposition() {
+        if composer.isComposing, !conversion.isEmpty { confirmComposition() } else { composer.commit() }
+    }
+
+    /// Whether a letter goes on a word started with Shift: the text before the
+    /// cursor still ends in a letter (backspacing it all away, or moving the
+    /// cursor elsewhere, goes back to romaji).
+    private var continuesLatinWord: Bool {
+        guard latinWord, !composer.isComposing else { return false }
+        // Some fields do not say what is before the cursor: trust the word then.
+        guard let before = output?.textBefore else { return true }
+        return before.last.map { $0.isASCII && $0.isLetter } ?? false
     }
 
     private func updateBar() {
@@ -1344,7 +1407,11 @@ final class NihongoKeyboardView: UIView {
     private func updateMeaningLine() {
         let sentence: String
         if composer.isComposing {
-            sentence = (conversion.first?.text ?? composer.reading) + composer.pendingLetters
+            if let first = conversion.first, first.replacesAll {
+                sentence = first.text
+            } else {
+                sentence = (conversion.first?.text ?? composer.reading) + composer.pendingLetters
+            }
         } else if panel == .handwriting, let first = handwritingResults.first {
             sentence = first
         } else {
@@ -1545,16 +1612,27 @@ final class NihongoKeyboardView: UIView {
         }
     }
 
-    /// The text before the cursor on its line, when it is not Japanese: written
-    /// with another keyboard, it can be turned into Japanese in place.
-    private var writtenToTranslate: String? {
-        guard let before = host?.textBefore, !before.isEmpty else { return nil }
-        let line = before.split(separator: "\n", omittingEmptySubsequences: false).last.map(String.init) ?? ""
-        let text = line.trimmingCharacters(in: .whitespaces)
-        return SentenceTranslator.isWrittenElsewhere(text) ? text : nil
+    /// The sentence the cursor is in, before and after it, when it is not
+    /// Japanese: written with another keyboard, it can be turned into Japanese in place.
+    private var writtenToTranslate: String? { sentenceToTranslate?.text }
+
+    /// That sentence, trimmed, and what it covers in the document: `length`
+    /// characters ending `ahead` UTF-16 units after the cursor (spaces between
+    /// the sentence and a cursor after it included).
+    private var sentenceToTranslate: (text: String, length: Int, ahead: Int)? {
+        let before = host?.textBefore ?? "", after = host?.textAfter ?? ""
+        guard !before.isEmpty || !after.isEmpty else { return nil }
+        let found = Grammar.sentence(before: before, after: after)
+        let head = found.text.prefix(found.cursorOffset)
+        var tail = found.text.dropFirst(found.cursorOffset)
+        while let last = tail.last, last.isWhitespace { tail.removeLast() }
+        let start = head.drop { $0.isWhitespace }
+        let text = (String(start) + tail).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard SentenceTranslator.isWrittenElsewhere(text) else { return nil }
+        return (text, start.count + tail.count, tail.utf16.count)
     }
 
-    /// Reads the line before the cursor again and asks for its Japanese.
+    /// Reads the sentence at the cursor again and asks for its Japanese.
     private func refreshTranslation() {
         guard translating else { return }
         let text = writtenToTranslate
@@ -1580,16 +1658,14 @@ final class NihongoKeyboardView: UIView {
         }
     }
 
-    /// Replaces the line with its Japanese, if it is still just before the cursor.
+    /// Replaces the sentence at the cursor with its Japanese, if it is still there.
     private func writeTranslation() {
-        guard let translation, let host, let before = host.textBefore else { return }
-        let text = translation.source
-        var trimmed = before
-        while let last = trimmed.last, last == " " || last == "\t" { trimmed.removeLast() }
-        guard trimmed.hasSuffix(text) else { refreshTranslation(); return }
+        guard let translation, let host else { return }
+        guard let found = sentenceToTranslate, found.text == translation.source else { refreshTranslation(); return }
         // Closed first, so the change below does not look like the user's.
         setTranslating(false)
-        for _ in 0..<(before.count - trimmed.count + text.count) { host.deleteBackward() }
+        if found.ahead > 0 { host.moveCursor(by: found.ahead) }
+        for _ in 0..<found.length { host.deleteBackward() }
         host.insertText(translation.japanese)
         KeyboardUsage.record(translation.japanese)
         updateBar()

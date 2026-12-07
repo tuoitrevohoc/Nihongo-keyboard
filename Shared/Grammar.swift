@@ -143,19 +143,41 @@ final class Grammar {
     }
 
     /// The sentence around the cursor: back to the previous full stop, forward to the next.
+    /// Works for text written with any keyboard: a Latin "." ends a sentence too,
+    /// unless a letter or digit follows it straight away (3.5, e.g, nihongo.app).
     static func sentence(before: String, after: String) -> (text: String, cursorOffset: Int) {
-        let stops: Set<Character> = ["。", "！", "？", "!", "?", "．", "\n"]
-        var head = String(before.reversed().prefix { !stops.contains($0) }.reversed())
-        // Keep the closing stop of a sentence just finished: "昨日は寒かった。|"
-        if head.isEmpty, let last = before.last, stops.contains(last), last != "\n" {
-            let earlier = before.dropLast()
-            head = String(earlier.reversed().prefix { !stops.contains($0) }.reversed()) + String(last)
+        let all = Array(before + after)
+        let cursor = before.count
+        func isStop(_ i: Int) -> Bool {
+            switch all[i] {
+            case "。", "！", "？", "!", "?", "．", "\n": return true
+            case ".":
+                guard i + 1 < all.count else { return true }
+                let next = all[i + 1]
+                return !(next.isASCII && (next.isLetter || next.isNumber))
+            default: return false
+            }
         }
-        var tail = ""
-        for c in after {
-            tail.append(c)
-            if stops.contains(c) { break }
+        /// Where the sentence holding `index` begins, after the last stop and the spaces that follow it.
+        func begin(_ index: Int) -> Int {
+            var start = index
+            while start > 0, !isStop(start - 1) { start -= 1 }
+            while start < index, all[start].isWhitespace { start += 1 }
+            return start
         }
-        return (head + tail, head.count)
+        var start = cursor
+        while start > 0, !isStop(start - 1) { start -= 1 }
+        var end = cursor
+        while end < all.count, !isStop(end) { end += 1 }
+        // Nothing of this sentence on either side of the cursor ("昨日は寒かった。|",
+        // "Hello. |"): it is the sentence just finished, with its stop.
+        let blank = { (r: Range<Int>) in all[r].allSatisfy(\.isWhitespace) }
+        if blank(start..<cursor), blank(cursor..<end), start > 0, all[start - 1] != "\n" {
+            let earlier = begin(start - 1)
+            return (String(all[earlier..<cursor]), cursor - earlier)
+        }
+        start = begin(cursor)
+        if end < all.count { end += 1 } // the stop that ends it
+        return (String(all[start..<end]), cursor - start)
     }
 }

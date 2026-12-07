@@ -129,6 +129,12 @@ enum Romaji {
         return pieces.map(\.kana).joined() + pending
     }
 
+    /// Whether `raw` reads as romaji: every letter becomes kana, the last few
+    /// may still be pending. ppt and pdf do not; ok (お + k…) and bug (ぶ + g…) do.
+    static func isRomaji(_ raw: String) -> Bool {
+        !raw.isEmpty && segments(raw).pieces.allSatisfy { $0.kana.allSatisfy(\.isJapanese) }
+    }
+
     /// The finished kana and the pending letters, apart.
     static func split(_ raw: String) -> (kana: String, pending: String) {
         let (pieces, pending) = segments(raw)

@@ -41,19 +41,23 @@ final class ProStoreTests: XCTestCase {
         XCTAssertNil(SentenceTranslator.shared.lastError)
     }
 
-    func testJapaneseWithKanjiCanBeTranslated() {
-        XCTAssertTrue(SentenceTranslator.isWrittenElsewhere("また明日！"))
+    /// Text with kana is Japanese already; anything else with letters, Chinese
+    /// hanzi included, can be turned into Japanese.
+    func testWrittenElsewhereCanBeTranslated() {
         XCTAssertTrue(SentenceTranslator.isWrittenElsewhere("See you tomorrow"))
         XCTAssertTrue(SentenceTranslator.isWrittenElsewhere("Hẹn gặp lại"))
-        XCTAssertFalse(SentenceTranslator.isWrittenElsewhere("明天见！"))
-        XCTAssertFalse(SentenceTranslator.isWrittenElsewhere("我们 ok"))
+        XCTAssertTrue(SentenceTranslator.isWrittenElsewhere("明天见！"))
+        XCTAssertTrue(SentenceTranslator.isWrittenElsewhere("我们 ok"))
+        XCTAssertFalse(SentenceTranslator.isWrittenElsewhere("また明日！"))
+        XCTAssertFalse(SentenceTranslator.isWrittenElsewhere("コーヒー ok"))
         XCTAssertFalse(SentenceTranslator.isWrittenElsewhere("123 !"))
     }
 
     func testLicenseTextsAreBundled() throws {
         for license in AboutView.licenses {
             let url = try XCTUnwrap(Bundle.main.url(forResource: license.file, withExtension: nil), license.file)
-            XCTAssertGreaterThan(try Data(contentsOf: url).count, 500, license.file)
+            // Not a placeholder; Tatoeba's is a short attribution with a link to CC BY 2.0 FR.
+            XCTAssertGreaterThan(try Data(contentsOf: url).count, 300, license.file)
         }
     }
 
