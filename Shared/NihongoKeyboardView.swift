@@ -179,7 +179,11 @@ final class NihongoKeyboardView: UIView {
     private var keyHaptics = KeyboardSettings.keyHaptics
     private var japaneseMarks = KeyboardSettings.japanesePunctuation
     private var readingStyle = KeyboardSettings.readingStyle
+    /// The Japanese keys in use: the app's choice when the keyboard comes up, then
+    /// whatever the script key cycled to (かな → Romaji → ABC → かな).
     private var kanaLayout = KeyboardSettings.kanaLayout
+    /// The app's choice as last read, so only a change there resets `kanaLayout`.
+    private var chosenLayout = KeyboardSettings.kanaLayout
     /// Japanese-mode punctuation: Japanese marks (、。) unless the person prefers Western ones.
     private var fullWidth: Bool { japanese && japaneseMarks }
     private var repeatTimer: Timer?
@@ -383,9 +387,13 @@ final class NihongoKeyboardView: UIView {
             readingStyle = KeyboardSettings.readingStyle
             updateBar()
         }
-        if KeyboardSettings.japanesePunctuation != japaneseMarks || KeyboardSettings.kanaLayout != kanaLayout {
+        if KeyboardSettings.japanesePunctuation != japaneseMarks || KeyboardSettings.kanaLayout != chosenLayout {
             japaneseMarks = KeyboardSettings.japanesePunctuation
-            kanaLayout = KeyboardSettings.kanaLayout
+            if KeyboardSettings.kanaLayout != chosenLayout {
+                chosenLayout = KeyboardSettings.kanaLayout
+                kanaLayout = chosenLayout
+                japanese = true
+            }
             rebuild()
         }
         let language = GlossLanguage.current
@@ -604,7 +612,10 @@ final class NihongoKeyboardView: UIView {
         case .letters: cap.setText(japanese ? "あいう" : "ABC", size: japanese ? 14 : 16)
         case .globe: cap.setSymbol("globe")
         case .script:
-            if usesKana { cap.setText("ABC", size: 15) } else { cap.setText(japanese ? "あ" : "EN", size: japanese ? 17 : 14) }
+            // The mode a tap goes to next.
+            if !japanese { cap.setText("かな", size: 16) }
+            else if kanaLayout == .flick { cap.setText("Romaji", size: 13) }
+            else { cap.setText("ABC", size: 15) }
         case .space:
             color = Theme.key
             textColor = .tertiaryLabel
@@ -1104,8 +1115,16 @@ final class NihongoKeyboardView: UIView {
             host?.moveCursor(by: step)
             updateBar()
         case .script:
+            // かな → Romaji → ABC → かな, from whichever the app chose.
             composer.commit()
-            japanese.toggle()
+            if !japanese {
+                japanese = true
+                kanaLayout = .flick
+            } else if kanaLayout == .flick {
+                kanaLayout = .romaji
+            } else {
+                japanese = false
+            }
             rebuild()
             updateBar()
         case .space:
