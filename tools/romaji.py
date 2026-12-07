@@ -148,12 +148,19 @@ def to_romaji(kana, typing=False):
     """Hepburn-like romaji for kana: for hints (tōkyō is written toukyou), or with
     `typing`, letters that convert back to the same kana (ん as n')."""
     text = to_hiragana(kana)
+
+    def spell(i):
+        # Hints read ぢ and づ as ji and zu; typing needs di and du to get them back.
+        if typing and text[i] in "ぢづ" and (i + 1 >= len(text) or text[i + 1] not in "ゃゅょ"):
+            return ("di" if text[i] == "ぢ" else "du"), 1
+        return _piece(text, i)
+
     out, i = [], 0
     while i < len(text):
         c = text[i]
         if c == "っ" and i + 1 < len(text):
-            nxt = _piece(text, i + 1)[0]
-            if nxt and nxt[0] not in VOWELS and nxt[0] != "n":
+            nxt = spell(i + 1)[0]
+            if nxt and nxt[0].isalpha() and nxt[0] not in VOWELS and nxt[0] != "n":
                 out.append("t" if nxt.startswith("ch") else nxt[0]); i += 1; continue
         if c == "ん":
             nxt = text[i + 1] if i + 1 < len(text) else ""
@@ -163,7 +170,7 @@ def to_romaji(kana, typing=False):
             else:
                 out.append("n'" if nxt_r and (nxt_r[0] in VOWELS or nxt_r[0] == "y") else "n")
             i += 1; continue
-        piece, length = _piece(text, i)
+        piece, length = spell(i)
         out.append(piece if piece else c)
         i += max(length, 1)
     return "".join(out)
@@ -191,7 +198,8 @@ if __name__ == "__main__":
         if got != want:
             bad += 1
             print("FAIL", raw, got, want)
-    for kana in ["きっ", "こんにちは", "きって", "まっちゃ", "しんにゅう", "ほんや", "がっこう", "ふぁいる", "らーめん", "ちょっと", "でぃ"]:
+    for kana in ["きっ", "こんにちは", "きって", "まっちゃ", "しんにゅう", "ほんや", "がっこう", "ふぁいる", "らーめん", "ちょっと", "でぃ",
+                 "ぢ", "っづ", "はなぢ", "っー", "ゔぁ", "っゃ", "んあ", "っ"]:
         back = to_kana(to_romaji(kana, typing=True))
         if back != kana:
             bad += 1

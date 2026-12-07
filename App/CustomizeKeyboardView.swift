@@ -10,6 +10,7 @@ struct CustomizeKeyboardView: View {
     @State private var haptics = KeyboardSettings.keyHaptics
     @State private var japaneseMarks = KeyboardSettings.japanesePunctuation
     @State private var readingStyle = KeyboardSettings.readingStyle
+    @State private var kanaLayout = KeyboardSettings.kanaLayout
     @State private var learnsPicks = LearnedWords.isEnabled
     @State private var confirmForget = false
     @State private var forgotten = false
@@ -132,6 +133,25 @@ struct CustomizeKeyboardView: View {
 
     private var typingSection: some View {
         Section {
+            VStack(alignment: .leading, spacing: 12) {
+                OptionLabel(symbol: "keyboard", color: .red,
+                            title: Loc("Cách gõ tiếng Nhật", "Type Japanese with"),
+                            detail: kanaLayout == .flick
+                                ? (UIDevice.current.userInterfaceIdiom == .pad
+                                    ? Loc("Bảng 50 âm trên iPad; bàn phím nổi dùng flick như iPhone",
+                                          "The 50-sound table on iPad; the floating keyboard flicks like iPhone")
+                                    : Loc("Chạm để gõ chữ giữa phím, vuốt trái, lên, phải, xuống để gõ các chữ còn lại",
+                                          "Tap for the kana in the middle, flick left, up, right or down for the others"))
+                                : Loc("Gõ romaji, chữ kana hiện ra khi bạn gõ", "Type romaji; the kana appear as you go"))
+                Picker(Loc("Cách gõ tiếng Nhật", "Type Japanese with"), selection: $kanaLayout) {
+                    Text(verbatim: "Romaji  QWERTY").tag(KanaLayout.romaji)
+                    Text(verbatim: UIDevice.current.userInterfaceIdiom == .pad ? "Kana  かな" : "Kana  フリック").tag(KanaLayout.flick)
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .onChange(of: kanaLayout) { KeyboardSettings.kanaLayout = $0; revision += 1 }
+            }
+            .padding(.vertical, 4)
             VStack(alignment: .leading, spacing: 12) {
                 OptionLabel(symbol: "character.cursor.ibeam", color: .teal,
                             title: Loc("Viết cách đọc bằng", "Show readings in"),
